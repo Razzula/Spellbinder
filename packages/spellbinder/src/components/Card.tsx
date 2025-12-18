@@ -52,7 +52,7 @@ export function Card({
     borderColour = '#a5792a',
 }: CardProps) {
 
-    const fillerWords = ['of', 'the', 'and', 'in', 'on', 'at', '&'];
+    const fillerWords = ['of', 'the', 'and', 'in', 'on', 'at', 'to', '&', 'a', 'a*'];
     const nameWords = name.split(' ').map((word) => {
         const lower = word.toLowerCase();
         const isFiller = fillerWords.includes(lower);
@@ -103,6 +103,7 @@ export function Card({
                         <div>
                             {components.ritual && <span className='ritualIcon'>R</span>}
                             {components.concentration && <span className='concentrationIcon'>C</span>}
+                            {components.attunement && <span className='attunementIcon'>A</span>}
                         </div>
                     </div>
                 }

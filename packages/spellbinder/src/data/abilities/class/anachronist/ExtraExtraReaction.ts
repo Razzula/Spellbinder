@@ -1,0 +1,20 @@
+import { Ability } from "../../../../types";
+
+const extraExtraReaction: Ability = {
+    type: 'ability',
+    name: 'Extra Extra Reaction',
+    castingTime: {
+        type: 'Reaction',
+    },
+    school: 'Anachronist',
+    description: {
+        body: [
+            'You may now take **three** Reactions per round.',
+            'Each Reaction must be tied to a **different trigger**^.',
+        ],
+    },
+    higherLevel: 'refer to Anachronist **Extra #Reaction**.',
+    source: 'Homebrew: Anachronist'
+};
+
+export default extraExtraReaction;

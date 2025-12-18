@@ -91,9 +91,17 @@ export const keywordMap: Record<string, { colour?: string; icon?: string }> = {
     'sorcerer': { colour: 'purple', icon: 'intrinsical/class/sorcerer' },
     'warlock': { colour: 'orange', icon: 'intrinsical/class/warlock' },
     'wizard': { colour: 'blue', icon: 'intrinsical/class/wizard' },
-
+    
     // monk
     'focus': { colour: 'darkblue', icon: 'intrinsical/class/monk' },
+    
+    // monk
+    'anachronist': { colour: '#17dada', icon: 'intrinsical/class/anachronist' },
+    'momentum': { colour: '#17dada', icon: 'intrinsical/class/anachronist' },
+    'imprint': { colour: '#17dada', icon: 'intrinsical/class/anachronist' },
+    'tactical': { colour: '#17dada', },
+    'recall': { colour: '#17dada', },
+    'checkpoint': { colour: '#17dada', },
 
     // standard attacks
     'attack': { colour: 'var(--keywordColour)', },
@@ -112,6 +120,8 @@ export const keywordMap: Record<string, { colour?: string; icon?: string }> = {
     'unarmed': { colour: 'var(--keywordColour)', }, // XXX
     'strike': { colour: 'var(--keywordColour)', }, // XXX
     'strikes': { colour: 'var(--keywordColour)', }, // XXX
+    'attacks': { colour: 'var(--keywordColour)', },
+    'opportunity': { colour: 'var(--keywordColour)', },
 
     // misc.
     'proficiency': { colour: 'green', icon: 'intrinsical/proficiency/proficient' },
@@ -125,8 +135,13 @@ export const keywordMap: Record<string, { colour?: string; icon?: string }> = {
     'bonus': { colour: '#ffa500', icon: 'razula/action/bonus action' },
     'action': { colour: 'green', icon: 'razula/action/action' },
     'actions': { colour: 'green', icon: 'razula/action/action' },
-    'reaction': { colour: 'hotpink', icon: 'razula/action/reaction' },
+    'reaction': { colour: '#ff69b4', icon: 'razula/action/reaction' },
 
     'short': { colour: 'blue' },
     'long': { colour: 'green' },
+
+    // spells
+    'magic': { colour: 'var(--spell-colour)' },
+    'shield': { colour: 'var(--spell-colour)' },
+    'spell': { colour: 'var(--spell-colour)' },
 };

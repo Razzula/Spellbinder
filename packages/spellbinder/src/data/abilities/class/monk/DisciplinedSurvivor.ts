@@ -8,7 +8,7 @@ const disciplinedSurvivor: Ability = {
     },
     school: 'Monk',
     description: {
-        flavour: 'Your physical and mental discipline grant you proficiency in all saving throws.',
+        flavour: 'Your physical and mental discipline grant you Proficiency in all saving throws.',
         body: [
             'Whenever you make a saving throw and fail, you can expend 1 Focus Point to reroll it, and you must use the new roll.',
         ],

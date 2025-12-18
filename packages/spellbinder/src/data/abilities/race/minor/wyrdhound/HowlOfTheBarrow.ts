@@ -16,7 +16,7 @@ const howlOfTheBarrow: Ability = {
     },
     meta: {
         range: '15 ft.',
-        dc: '10 + proficiency bonus',
+        dc: '10 + Proficiency #Bonus',
         save: 'Wisdom',
         effect: 'Shake',
     },

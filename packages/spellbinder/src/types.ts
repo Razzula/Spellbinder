@@ -1,5 +1,5 @@
 export type Ability = {
-    type: 'spell' | 'ability' | 'standard';
+    type: 'spell' | 'ability' | 'standard' | 'item';
     name: string;
     castingTime: {
         type: 'Action' | 'Bonus Action' | 'Reaction' | 'Feat' | 'Free' | 'Rider Effect' | 'Response' ;
@@ -30,6 +30,7 @@ export type Ability = {
         material?: string;
         ritual?: boolean;
         concentration?: boolean;
+        attunement?: boolean;
     };
     higherLevel?: string;
     source: string;

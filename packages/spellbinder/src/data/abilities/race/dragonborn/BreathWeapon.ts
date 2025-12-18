@@ -17,7 +17,7 @@ const breathWeapon: Ability = {
     meta: {
         area: '15 ft. cone',
         save: 'Dexterity',
-        dc: '8 + Constitution modifier + proficiency #bonus',
+        dc: '8 + Constitution modifier + Proficiency #Bonus',
         damage: {
             amount: '2d6*',
             type: 'Fire',

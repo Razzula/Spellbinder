@@ -1,7 +1,7 @@
 import { Ability } from "../../types";
 
 const twoWeaponFighting: Ability = {
-    type: 'ability',
+    type: 'standard',
     name: 'Two-Weapon Fighting',
     castingTime: {
         type: 'Bonus Action',

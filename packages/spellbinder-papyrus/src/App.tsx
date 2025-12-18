@@ -25,9 +25,7 @@ function App() {
                 // "Command",
                 // "Unseen Servant",
 
-                // "Tasha's Hideous Laughter", // ?
-                // "Sleep", // ?
-                // "Dissonant Whispers", // ?
+                // "Dissonant Whispers",
             ],
         },
         "Nim Tealeaf": {
@@ -43,10 +41,10 @@ function App() {
 
                 // "Bonus Unarmed Strike",
 
-                "Flurry of Blows",
-                "Patient Defense",
-                "Step of the Wind",
-                "Uncanny Metabolism",
+                // "Flurry of Blows",
+                // "Patient Defense",
+                // "Step of the Wind",
+                // "Uncanny Metabolism",
             ],
         },
         "Isla Ironnee": {
@@ -67,7 +65,7 @@ function App() {
                 // "Nick (Dagger)",
                 // "Push (Greatclub)",
 
-                // "Speak with Animals", //?
+                // "Speak with Animals",
             ],
         },
         "Spee Dy": {
@@ -85,17 +83,17 @@ function App() {
                 // "Sap (Longsword)",
                 // "Slow (Longbow)",
 
-                "Reckless Attack",
+                // "Reckless Attack",
             ],
         },
         "Saxon": {
             cards: [
-                "Bark of the Witans",
-                "Howl of the Barrow",
-                "Flickerstep",
-                "Blinkstep",
-                "Luminous Trail",
-                "Magical Awareness",
+                // "Bark of the Witans",
+                // "Howl of the Barrow",
+                // "Flickerstep",
+                // "Blinkstep",
+                // "Luminous Trail",
+                // "Magical Awareness",
             ],
         },
         // "404": {
@@ -104,17 +102,141 @@ function App() {
         // "Baglin": {
             
         // },
-        // "Boblin": {
-            
-        // },
-        // "McSpuddley": {
+        "Boblin": {
+            cards: [
+                // GOBLIN
+                'Fury of the Small',
+                'Nimble Escape',
 
+                // BACKGROUND
+                'Lucky',
+
+                // ANACHRONIST
+                // Butterfly Effects (3,6,11,15)
+                'Reactive Strike',
+                'Retroactive Continuity',
+                'Attack of Impossibility',
+                'Tactical Blink',
+                'Kinetic Battery',
+                'Not Your Time',
+                'Let\'s Try That Again',
+                'Wait a* Second',
+                'Savescum',
+                'Unstable Anomaly',
+                'Time Loop',
+                'Schrödinger\'s Coin Toss',
+
+                // 1
+                'Strike Momentum',
+                'Movement Momentum',
+                'Checkpoint', 'Echo Step',
+                // 2
+                'Temporal Slip',
+                'Imprint', 'Tactical Recall',
+                // 4
+                'No Time to Rest',
+                // 5
+                'Hot Reload',
+                // 7
+                'Extra Reaction',
+                // 10
+                'Impulse Chain',
+                'Forecast',
+                // 13
+                // 'Extra Extra Reaction',
+                // 'Deterministic Forecast',
+
+                // ASI (4,8,12)
+                'Parry',
+
+                // EXTRA
+                // Captain
+                'Bolstering Performance',
+                // Tiamat
+                'Eldritch Blast',
+
+                // ITEMS
+                'Snake Fang Dagger',
+                'Ring of Healing', 'Cure Wounds',
+                'Robe of Useful Items',
+            ],
+        },
+        "Laydul": {
+            cards: [
+                // "Attack",
+                // "Opportunity Attack",
+
+                // Kobold
+                // 'Draconic Cry',
+                // 'Sorcerous Burst',
+
+                // Background
+                // 'Lucky',
+
+                // Monk
+                // "Bonus Unarmed Strike",
+
+                // "Flurry of Blows",
+                // "Patient Defense",
+                // "Step of the Wind",
+                // "Uncanny Metabolism",
+
+                // Symbiote
+                // Shared Senses
+                // 'Meat Shield',
+                // 'Mutualistic Aid',
+                // 'Symbiotic Economy',
+            ],
+        },
+        // "McSpuddley": {
+        //     cards: [
+                // "Attack",
+                // "Opportunity Attack",
+                // "Attack: Unarmed Strike",
+                // "Initiative Swap",
+                // "Luck",
+
+                // "Bonus Unarmed Strike",
+
+                // "Flurry of Blows",
+                // "Patient Defense",
+                // "Step of the Wind",
+                // "Uncanny Metabolism",
+
+                // "Deflect Attacks",
+                // "Arms of the Astral Self",
+
+                // "Slow Fall",
+                
+                // "Stunning Strike",
+
+                // "Empowered Strikes",
+                // "Visage of the Astral Self",
+
+                // "Heightened Flurry of Blows",
+                // "Heightened Patient Defense",
+                // "Heightened Step of the Wind",
+                // "Self Restoration",
+
+                // "Body of the Astral Self",
+
+                // "Deflect Energy",
+
+                // "Disciplined Survivor",
+
+                // "Perfect Focus",
+
+                // "Awakened Astral Self",
+
+                // "Mage Slayer",
+                // "Tavern Brawler",
+                // "Lucky",
+            // ],
         // },
     };
 
     return (
         <div className='main'>
-
             {
                 Object.entries(characters).map(([name, character]) => (
                     <div>
@@ -159,7 +281,6 @@ function App() {
 
         </div>
     );
-
 }
 
 export default App

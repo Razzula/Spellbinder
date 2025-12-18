@@ -10,7 +10,14 @@ const abilities = Object.values(abilityModules)
     .map((mod) => (mod as { default: Ability }).default)
     .filter(Boolean) as Ability[];
 
-const abilitiesDict: Record<string, Ability> = [...spells, ...abilities].reduce((acc, ability) => {
+const itemModules = import.meta.glob('./items/**/*.ts', { eager: true });
+const items = Object.values(itemModules)
+    .map((mod) => (mod as { default: Ability }).default)
+    .filter(Boolean) as Ability[];
+
+const abilitiesDict: Record<string, Ability> = [
+    ...spells, ...abilities, ...items,
+].reduce((acc, ability) => {
     // const sourcePath = ability.source.split('/').slice(0, -1).join('/');
     // const source = sourcePath.replace('./', '').replace(/\\/g, '/');
     acc[ability.name] = { ...ability };

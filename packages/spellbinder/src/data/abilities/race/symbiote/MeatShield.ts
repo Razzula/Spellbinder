@@ -13,7 +13,7 @@ const meatShield: Ability = {
             'If the other partner does not want this, they must resist: contest the Host\'s Wisdom against the Symbiote\'s Charisma. Whoever wins decides where the damage goes *(this does not affect domination)*.'
         ],
     },
-    source: 'Homebrew Symbiote',
+    source: 'Homebrew: Symbiote',
 };
 
 export default meatShield;
