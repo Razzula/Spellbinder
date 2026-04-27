@@ -23,19 +23,19 @@
         "noUnusedParameters": true,
         "noFallthroughCasesInSwitch": true,
 
-        "baseUrl": ".",
-        "paths": {
-            "spellbinder": [
-                "../spellbinder/dist"
-            ]
-        }
+        "baseUrl": "."
     },
+
     "include": [
         "src"
     ],
+
     "references": [
         {
             "path": "./tsconfig.node.json"
+        },
+        {
+            "path": "../spellbinder"
         }
     ]
 }

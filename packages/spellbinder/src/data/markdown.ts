@@ -32,6 +32,8 @@ export const keywordMap: Record<string, { colour?: string; icon?: string }> = {
     'stunned': { colour: 'red', icon: 'intrinsical/condition/stunned' },
     'unconscious': { colour: 'red', icon: 'intrinsical/condition/unconscious' },
 
+    'bloodied': { colour: 'red', icon: 'intrinsical/ability/constitution' },
+
     'immunity': { colour: 'green', icon: 'intrinsical/damage/immunity' },
     'resistance': { colour: 'green', icon: 'intrinsical/damage/resistance' },
     'vulnerability': { colour: 'red', icon: 'intrinsical/damage/vulnerability' },

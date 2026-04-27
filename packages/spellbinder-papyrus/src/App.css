@@ -29,8 +29,8 @@ body {
 }
 
 .break-page {
-    break-before: page;
-    page-break-before: always;
+    /* break-before: page; */
+    /* page-break-before: always; */
     /* for older engines */
 }
 

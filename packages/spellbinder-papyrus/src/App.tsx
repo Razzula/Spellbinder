@@ -51,8 +51,8 @@ function App() {
             cards: [
                 // "Attack",
                 // "Opportunity Attack",
-            //     "Attack: Silvered Dagger",
-            //     "Attack: Unarmed Strike",
+                //     "Attack: Silvered Dagger",
+                //     "Attack: Unarmed Strike",
                 // "Battle Medic",
                 // "Healing Rerolls",
                 // "Stonecunning",
@@ -72,10 +72,10 @@ function App() {
             cards: [
                 // "Attack",
                 // "Opportunity Attack",
-            //     "Attack: Handaxe",
-            //     "Attack: Longbow",
-            //     "Attack: Longsword",
-            //     "Attack: Unarmed Strike",
+                //     "Attack: Handaxe",
+                //     "Attack: Longbow",
+                //     "Attack: Longsword",
+                //     "Attack: Unarmed Strike",
                 // "Initiative Swap",
 
                 // "Rage",
@@ -100,65 +100,65 @@ function App() {
 
         // },
         // "Baglin": {
-            
+
         // },
         "Boblin": {
             cards: [
                 // GOBLIN
-                'Fury of the Small',
-                'Nimble Escape',
+                // 'Fury of the Small',
+                // 'Nimble Escape',
 
                 // BACKGROUND
-                'Lucky',
+                // 'Lucky',
 
                 // ANACHRONIST
                 // Butterfly Effects (3,6,11,15)
-                'Reactive Strike',
-                'Retroactive Continuity',
-                'Attack of Impossibility',
-                'Tactical Blink',
-                'Kinetic Battery',
-                'Not Your Time',
-                'Let\'s Try That Again',
-                'Wait a* Second',
-                'Savescum',
-                'Unstable Anomaly',
-                'Time Loop',
-                'Schrödinger\'s Coin Toss',
+                // 'Reactive Strike',
+                // 'Retroactive Continuity',
+                // 'Attack of Impossibility',
+                // 'Tactical Blink',
+                // 'Kinetic Battery',
+                // 'Not Your Time',
+                // 'Let\'s Try That Again',
+                // 'Wait a* Second',
+                // 'Savescum',
+                // 'Unstable Anomaly',
+                // 'Time Loop',
+                // 'Schrödinger\'s Coin Toss',
 
                 // 1
-                'Strike Momentum',
-                'Movement Momentum',
-                'Checkpoint', 'Echo Step',
+                // 'Strike Momentum',
+                // 'Movement Momentum',
+                // 'Checkpoint', 'Echo Step',
                 // 2
-                'Temporal Slip',
-                'Imprint', 'Tactical Recall',
+                // 'Temporal Slip',
+                // 'Imprint', 'Tactical Recall',
                 // 4
-                'No Time to Rest',
+                // 'No Time to Rest',
                 // 5
-                'Hot Reload',
+                // 'Hot Reload',
                 // 7
-                'Extra Reaction',
+                // 'Extra Reaction',
                 // 10
-                'Impulse Chain',
-                'Forecast',
+                // 'Impulse Chain',
+                // 'Forecast',
                 // 13
                 // 'Extra Extra Reaction',
                 // 'Deterministic Forecast',
 
                 // ASI (4,8,12)
-                'Parry',
+                // 'Parry',
 
                 // EXTRA
                 // Captain
-                'Bolstering Performance',
+                // 'Bolstering Performance',
                 // Tiamat
-                'Eldritch Blast',
+                // 'Eldritch Blast',
 
                 // ITEMS
-                'Snake Fang Dagger',
-                'Ring of Healing', 'Cure Wounds',
-                'Robe of Useful Items',
+                // 'Snake Fang Dagger',
+                // 'Ring of Healing', 'Cure Wounds',
+                // 'Robe of Useful Items',
             ],
         },
         "Laydul": {
@@ -186,64 +186,71 @@ function App() {
                 // 'Meat Shield',
                 // 'Mutualistic Aid',
                 // 'Symbiotic Economy',
+
+                'Hand of Aid',
+                'Bruised for Others',
+                
+                'Tavern Brawler',
             ],
         },
         // "McSpuddley": {
         //     cards: [
-                // "Attack",
-                // "Opportunity Attack",
-                // "Attack: Unarmed Strike",
-                // "Initiative Swap",
-                // "Luck",
+        // "Attack",
+        // "Opportunity Attack",
+        // "Attack: Unarmed Strike",
+        // "Initiative Swap",
+        // "Luck",
 
-                // "Bonus Unarmed Strike",
+        // "Bonus Unarmed Strike",
 
-                // "Flurry of Blows",
-                // "Patient Defense",
-                // "Step of the Wind",
-                // "Uncanny Metabolism",
+        // "Flurry of Blows",
+        // "Patient Defense",
+        // "Step of the Wind",
+        // "Uncanny Metabolism",
 
-                // "Deflect Attacks",
-                // "Arms of the Astral Self",
+        // "Deflect Attacks",
+        // "Arms of the Astral Self",
 
-                // "Slow Fall",
-                
-                // "Stunning Strike",
+        // "Slow Fall",
 
-                // "Empowered Strikes",
-                // "Visage of the Astral Self",
+        // "Stunning Strike",
 
-                // "Heightened Flurry of Blows",
-                // "Heightened Patient Defense",
-                // "Heightened Step of the Wind",
-                // "Self Restoration",
+        // "Empowered Strikes",
+        // "Visage of the Astral Self",
 
-                // "Body of the Astral Self",
+        // "Heightened Flurry of Blows",
+        // "Heightened Patient Defense",
+        // "Heightened Step of the Wind",
+        // "Self Restoration",
 
-                // "Deflect Energy",
+        // "Body of the Astral Self",
 
-                // "Disciplined Survivor",
+        // "Deflect Energy",
 
-                // "Perfect Focus",
+        // "Disciplined Survivor",
 
-                // "Awakened Astral Self",
+        // "Perfect Focus",
 
-                // "Mage Slayer",
-                // "Tavern Brawler",
-                // "Lucky",
-            // ],
+        // "Awakened Astral Self",
+
+        // "Mage Slayer",
+        // "Tavern Brawler",
+        // "Lucky",
+        // ],
         // },
     };
 
     return (
         <div className='main'>
             {
-                Object.entries(characters).map(([name, character]) => (
-                    <div>
-                        <div className="break-page"/>
-                        {/* <h2>{name}</h2> */}
+                Object.entries(characters).map(([name, character]) => {
+                    console.log(name, character);
+                    return (
+                        <div>
+                            <div className="break-page" />
+                            {/* <h2>{name}</h2> */}
 
-                        {/* <div className="characterSheet">
+                            {/* <div className="characterSheet">
                             <div className="section classBlock">
                                 <h3>{character.class.name}</h3>
                                 <p>Domain: Life<br/>Spellcasting, Channel Divinity...</p>
@@ -261,21 +268,22 @@ function App() {
                             </div>
                         </div> */}
 
-                        <div className='deck' key={name}>
-                            {
-                                character['cards'].map(
-                                    name => CardFactory(abilities[name], {
-                                        backgroundColour: '#ffffff',
-                                        keywordColour: '#9b2818',
-                                        blendColour: '#c4c4c4',
-                                        borderColour: '#f6f6f6',
-                                    }),
-                                )
-                            }
-                        </div>
+                            <div className='deck' key={name}>
+                                {
+                                    character['cards'].map(
+                                        name => CardFactory(abilities[name], {
+                                            backgroundColour: '#ffffff',
+                                            keywordColour: '#9b2818',
+                                            blendColour: '#c4c4c4',
+                                            borderColour: '#f6f6f6',
+                                        }),
+                                    )
+                                }
+                            </div>
 
-                    </div>
-                ))
+                        </div>
+                    );
+                })
             }
 
 
