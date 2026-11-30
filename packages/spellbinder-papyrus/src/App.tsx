@@ -9,81 +9,40 @@ function App() {
         "Andreas": {
             cards: [
                 // "Attack",
+                // "Cast Spell",
+                // "Move",
+                // "Assess",
+                // "Defend",
+                // "Interpose",
                 // "Opportunity Attack",
-                // "Two-Weapon Fighting",
-                // "Attack: Dagger",
-                // "Attack: Rapier",
-                // "Attack: Unarmed Strike",
-                // "Nimble Dodge",
+                // "Help",
 
-                // "Bardic Inspiration",
-
-                // "Thunderclap",
+                // "Scurry",
+                
+                // "Razor Wind",
+                // "Breath of Life",
+                // "Rebuke",
+                // "True Strike",
                 // "Vicious Mockery",
-                // "Cure Wounds",
-                // "Healing Word",
-                // "Command",
-                // "Unseen Servant",
-
-                // "Dissonant Whispers",
+                // "Songweaver\'s Inspiration",
             ],
         },
         "Nim Tealeaf": {
             cards: [
-                // "Attack",
-                // "Opportunity Attack",
-                // "Attack: Crossbow",
-                // "Attack: Dagger",
-                // "Attack: Spear",
-                // "Attack: Unarmed Strike",
-                // "Initiative Swap",
-                // "Luck",
-
-                // "Bonus Unarmed Strike",
-
-                // "Flurry of Blows",
-                // "Patient Defense",
-                // "Step of the Wind",
-                // "Uncanny Metabolism",
+                "Elusive",
             ],
         },
         "Isla Ironnee": {
             cards: [
-                // "Attack",
-                // "Opportunity Attack",
-                //     "Attack: Silvered Dagger",
-                //     "Attack: Unarmed Strike",
-                // "Battle Medic",
-                // "Healing Rerolls",
-                // "Stonecunning",
+                // "Wild One",
 
-                // "Hunter's Mark",
-
-                // "Animal Friendship",
-                // "Alarm",
-
-                // "Nick (Dagger)",
-                // "Push (Greatclub)",
-
-                // "Speak with Animals",
+                // "Hunter\'s Mark",
             ],
         },
         "Spee Dy": {
             cards: [
-                // "Attack",
-                // "Opportunity Attack",
-                //     "Attack: Handaxe",
-                //     "Attack: Longbow",
-                //     "Attack: Longsword",
-                //     "Attack: Unarmed Strike",
-                // "Initiative Swap",
-
                 // "Rage",
-
-                // "Sap (Longsword)",
-                // "Slow (Longbow)",
-
-                // "Reckless Attack",
+                // "That\'s All You\'ve Got!?",
             ],
         },
         "Saxon": {
@@ -166,31 +125,34 @@ function App() {
                 // "Attack",
                 // "Opportunity Attack",
 
-                // Kobold
+                // KOBOLD
                 // 'Draconic Cry',
                 // 'Sorcerous Burst',
 
-                // Background
+                // BACKGROUND
                 // 'Lucky',
 
-                // Monk
+                // MONK
                 // "Bonus Unarmed Strike",
 
                 // "Flurry of Blows",
                 // "Patient Defense",
                 // "Step of the Wind",
                 // "Uncanny Metabolism",
+                // "Deflect Attacks",
 
-                // Symbiote
+                // WARRIOR OF SELF-SACRIFICE
+                // 'Hand of Aid',
+                // 'Bruised for Others',
+
+                // SYMBIOTE
                 // Shared Senses
                 // 'Meat Shield',
                 // 'Mutualistic Aid',
                 // 'Symbiotic Economy',
 
-                'Hand of Aid',
-                'Bruised for Others',
-                
-                'Tavern Brawler',
+                // L4 ASI
+                // 'Tavern Brawler',
             ],
         },
         // "McSpuddley": {

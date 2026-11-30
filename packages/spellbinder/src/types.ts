@@ -1,4 +1,13 @@
-export type Ability = {
+export type Ability =
+    | Ability5e
+    | AbilityNimble;
+
+export type CardSystem = 'dnd5e' | 'nimble';
+type AbilityCore = {
+    system: CardSystem,
+}
+
+export type Ability5e = AbilityCore & {
     type: 'spell' | 'ability' | 'standard' | 'item';
     name: string;
     castingTime: {
@@ -32,6 +41,44 @@ export type Ability = {
         concentration?: boolean;
         attunement?: boolean;
     };
+    higherLevel?: string;
+    source: string;
+};
+
+export type AbilityNimble = AbilityCore & {
+    type: 'standard' | 'ability' | 'spell' | 'item';
+    name: string;
+    castingTime: {
+        type: 'Action' | 'Action2' | 'Action3' | 'Reaction' | 'Free Action' | 'Free Reaction' | 'Rider Effect' | 'Response' ;
+        time?: string;
+    };
+    school: string;
+    description: {
+        flavour?: string;
+        body: string[];
+    };
+    meta?: {
+        cooldown?: string;
+        resource?: string;
+
+        effect?: string;
+        damage?: {
+            type: string;
+            amount: string;
+        };
+
+        concentration?: true;
+
+        reach?: string;
+        range?: string;
+        target?: string;
+        
+        area?: string;
+        duration?: string;
+        save?: string;
+        properties?: string[];
+    };
+    level?: number;
     higherLevel?: string;
     source: string;
 };

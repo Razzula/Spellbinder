@@ -1,27 +1,24 @@
 import { Ability } from "../types";
 
-const spellModules = import.meta.glob('./spells/**/*.ts', { eager: true });
-const spells = Object.values(spellModules)
+const modules5e2024 = import.meta.glob('./5.5e/**/*.ts', { eager: true });
+const abilities5e2024 = Object.values(modules5e2024)
     .map((mod) => (mod as { default: Ability }).default)
     .filter(Boolean) as Ability[];
 
-const abilityModules = import.meta.glob('./abilities/**/*.ts', { eager: true });
-const abilities = Object.values(abilityModules)
-    .map((mod) => (mod as { default: Ability }).default)
-    .filter(Boolean) as Ability[];
-
-const itemModules = import.meta.glob('./items/**/*.ts', { eager: true });
-const items = Object.values(itemModules)
+const modulesNimble = import.meta.glob('./nimble/**/*.ts', { eager: true });
+const abilitiesNimble = Object.values(modulesNimble)
     .map((mod) => (mod as { default: Ability }).default)
     .filter(Boolean) as Ability[];
 
 const abilitiesDict: Record<string, Ability> = [
-    ...spells, ...abilities, ...items,
+    ...abilities5e2024, ...abilitiesNimble,
 ].reduce((acc, ability) => {
     // const sourcePath = ability.source.split('/').slice(0, -1).join('/');
     // const source = sourcePath.replace('./', '').replace(/\\/g, '/');
     acc[ability.name] = { ...ability };
     return acc;
 }, {} as Record<string, Ability>);
+
+console.log('JACK', abilities5e2024.length, abilitiesNimble.length, abilitiesDict.length);
 
 export { abilitiesDict as abilities };

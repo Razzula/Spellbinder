@@ -139,11 +139,70 @@ export const keywordMap: Record<string, { colour?: string; icon?: string }> = {
     'actions': { colour: 'green', icon: 'razula/action/action' },
     'reaction': { colour: '#ff69b4', icon: 'razula/action/reaction' },
 
-    'short': { colour: 'blue' },
-    'long': { colour: 'green' },
+    // rests
+    // 'short': { colour: 'blue' },
+    // 'long': { colour: 'green' },
 
     // spells
     'magic': { colour: 'var(--spell-colour)' },
     'shield': { colour: 'var(--spell-colour)' },
     'spell': { colour: 'var(--spell-colour)' },
+
+    // NIMBLE
+
+    // standard keywords
+    'die': { colour: 'var(--keywordColour)', },
+    'dice': { colour: 'var(--keywordColour)', },
+    'armour': { colour: 'var(--keywordColour)', },
+    'speed': { colour: 'var(--keywordColour)', },
+    'initiative': { colour: 'var(--keywordColour)', },
+
+    // standard attacks
+    // 'attack': { colour: 'var(--keywordColour)', },
+    // 'opportunity': { colour: 'var(--keywordColour)', },
+    'assess': { colour: 'var(--keywordColour)', },
+    'cast': { colour: 'var(--keywordColour)', },
+    'defend': { colour: 'var(--keywordColour)', },
+    // 'help': { colour: 'var(--keywordColour)', },
+    'interpose': { colour: 'var(--keywordColour)', },
+    'move': { colour: 'var(--keywordColour)', },
+
+    'moved': { colour: 'var(--keywordColour)', },
+    'attacked': { colour: 'var(--keywordColour)', },
+
+    // classes
+    // 'artificer': { colour: '#58180d', icon: 'intrinsical/class/artificer' },
+    'berserker': { colour: '#9b2818', icon: 'intrinsical/class/barbarian' },
+    'songweaver': { colour: '#ff00ff', icon: 'intrinsical/class/bard' },
+    'shepherd': { colour: 'lightblue', icon: 'intrinsical/class/cleric' },
+    'stormshifter': { colour: 'lightgreen', icon: 'intrinsical/class/druid' },
+    'champion': { colour: '#58180d', icon: 'intrinsical/class/fighter' },
+    'zephyr': { colour: 'darkblue', icon: 'intrinsical/class/monk' },
+    'oathsworn': { colour: 'orange', icon: 'intrinsical/class/paladin' },
+    'hunter': { colour: 'darkgreen', icon: 'intrinsical/class/ranger' },
+    'cheat': { colour: 'darkgrey', icon: 'intrinsical/class/rogue' },
+    // 'sorcerer': { colour: 'purple', icon: 'intrinsical/class/sorcerer' },
+    // 'warlock': { colour: 'orange', icon: 'intrinsical/class/warlock' },
+    'mage': { colour: 'blue', icon: 'intrinsical/class/wizard' },
+
+    // berserker
+    'fury': { colour: '#9b2818', icon: 'intrinsical/class/barbarian' },
+
+    // rests
+    'safe': { colour: 'green' },
+    'long': { colour: 'blue' },
+    'short': { colour: 'red' },
+
+    // conditions
+    'dying': { colour: 'red', icon: 'intrinsical/ability/constitution' },
+
+    // schools of magic
+    // 'wind': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/abjuration' },
+    // 'conjuration': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/conjuration' },
+    // 'divination': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/divination' },
+    // 'enchantment': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/enchantment' },
+    // 'evocation': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/evocation' },
+    // 'illusion': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/illusion' },
+    // 'necromancy': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/necro' },
+    // 'wind': { colour: 'var(--keywordColour)', icon: 'intrinsical/spell/transmutation' },
 };

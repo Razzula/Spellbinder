@@ -1,9 +1,9 @@
-import { CardFactory } from '../src/components/Card'
+import { CardFactory } from '../src/components/Card/Card';
 
-import { abilities } from '../src/data/loader'
+import { abilities } from '../src/data/loader';
 
-import '../src/core.css'
-import './app.css'
+import '../src/core.css';
+import './app.css';
 
 function App() {
 
@@ -13,9 +13,10 @@ function App() {
             {
                 Object.keys(abilities).map((key) => {
                     const ability = abilities[key];
+                    if (ability.system !== 'nimble') { return; } // filter Nimble only
                     return (
                         <div key={key}>
-                            {CardFactory(ability)}
+                            {CardFactory(ability,)}
                         </div>
                     );
                 })
