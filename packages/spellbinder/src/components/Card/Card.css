@@ -120,7 +120,7 @@
 
 .sourceLabel {
     position: absolute;
-    size: 8px;
+    size: 6px;
     right: 0;
     bottom: 12px;
     writing-mode: vertical-rl;
@@ -129,6 +129,8 @@
     font-style: italic;
     color: var(--blendColour);
     padding: 0 4px;
+
+    padding: 2px !important;
 }
 
 .icon {

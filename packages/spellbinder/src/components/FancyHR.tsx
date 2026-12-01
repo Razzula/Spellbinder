@@ -1,9 +1,15 @@
-import React from 'react'
+import React from 'react';
 
-import HRSVG from '../assets/stat-block-header-bar.svg?react'
+interface FancyHRProps {
+    className?: string;
+}
 
-const FancyHR: React.FC = () => (
-    <HRSVG style={{ width: '95%', height: '8px', fill: 'var(--accentColour)' }} />
-)
+const FancyHR: React.FC<FancyHRProps> = ({ className }) => (
+    <div className={`fancyHR ${className ?? ''}`} aria-hidden='true'>
+        <span className='fancyHRLine' />
+        <span className='fancyHRAccent' />
+        <span className='fancyHRLine' />
+    </div>
+);
 
-export default FancyHR
+export default FancyHR;
