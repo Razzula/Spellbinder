@@ -100,13 +100,14 @@ function renderKeyword(
     keyword: typeof keywordMap[string],
     backgroundColour?: string,
 ): React.ReactNode {
-
     const colour = keyword.colour
         ? resolveColour(keyword.colour) ?? 'inherit'
         : 'inherit';
+
     const alt = keyword.alt
         ? resolveColour(keyword.alt)
         : null;
+
     const background = backgroundColour
         ? resolveColour(backgroundColour)
         : null;
@@ -114,6 +115,7 @@ function renderKeyword(
     const contrast = background && keyword.colour
         ? getContrastRatio(colour, background)
         : null;
+
     const altContrast = background && alt
         ? getContrastRatio(alt, background)
         : null;
@@ -123,48 +125,57 @@ function renderKeyword(
             <span style={{ color: colour }}>
                 {display}
                 {keyword.icon && (
-                    <Icon
-                        name={keyword.icon}
-                        className='icon'
-                        style={{
-                            width: '1.1em',
-                            height: '1.1em',
-                            fill: colour,
-                        }}
-                    />
+                    <>
+                        {' '}
+                        <Icon
+                            name={keyword.icon}
+                            className='icon'
+                            style={{
+                                width: '1.1em',
+                                height: '1.1em',
+                                fill: colour,
+                            }}
+                        />
+                    </>
                 )}
             </span>
         );
     }
-    else if (alt && altContrast !== null && altContrast >= 2) {
+
+    if (alt && altContrast !== null && altContrast >= 2) {
         return (
             <span style={{ color: alt }}>
                 {display}
                 {keyword.icon && (
-                    <Icon
-                        name={keyword.icon}
-                        className='icon'
-                        style={{
-                            width: '1.1em',
-                            height: '1.1em',
-                            fill: alt,
-                        }}
-                    />
+                    <>
+                        {' '}
+                        <Icon
+                            name={keyword.icon}
+                            className='icon'
+                            style={{
+                                width: '1.1em',
+                                height: '1.1em',
+                                fill: alt,
+                            }}
+                        />
+                    </>
                 )}
             </span>
         );
     }
-    else {
-        return (
-            <span
-                className='keywordTag'
-                style={{
-                    backgroundColor: colour,
-                    color: getBestContrastColour(colour),
-                }}
-            >
-                {display}
-                {keyword.icon && (
+
+    return (
+        <span
+            className='keywordTag'
+            style={{
+                backgroundColor: colour,
+                color: getBestContrastColour(colour),
+            }}
+        >
+            {display}
+            {keyword.icon && (
+                <>
+                    {' '}
                     <Icon
                         name={keyword.icon}
                         className='icon'
@@ -174,10 +185,10 @@ function renderKeyword(
                             fill: 'currentColor',
                         }}
                     />
-                )}
-            </span>
-        );
-    }
+                </>
+            )}
+        </span>
+    );
 }
 
 export function parseMarkdown(
@@ -370,20 +381,26 @@ export function parseKeywords(
 
         // Reconstruct the matched phrase.
         const end = i + matchedLength * 2 - 1;
-        let display = words.slice(i, end + 1).join('');
+        const matchedWords = words.slice(i, end + 1);
+
+        // Remove trailing punctuation from every matched word.
         let trailing = '';
 
-        const punctuation = display.match(/[,.!?;:)]+$/);
+        const display = matchedWords
+            .map((word) => {
+                const punctuation = word.match(/[,.!?;:)\]}]+$/);
 
-        if (punctuation) {
-            trailing = punctuation[0];
-            display = display.slice(0, -trailing.length);
-        }
+                if (!punctuation) return word;
+
+                trailing += punctuation[0];
+                return word.slice(0, -punctuation[0].length);
+            })
+            .join('');
 
         chunks.push(
             <React.Fragment key={i}>
                 {renderKeyword(display, matched.value, backgroundColour)}
-                {trailing}
+                {trailing || ' '}
             </React.Fragment>
         );
 

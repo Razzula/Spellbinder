@@ -1,0 +1,25 @@
+import { AbilityNimble } from "../../../../../../types";
+
+const ability: AbilityNimble = {
+    system: 'nimble',
+
+    type: 'ability',
+    name: 'Draconic Crimson Rite',
+    castingTime: {
+        type: 'Rider Effect',
+    },  
+    school: 'Shadowmancer Pact of the Red Dragon',
+    description: {
+        flavour: '*Your Patron grants you knowledge of Fire.*',
+        body: [
+            'Your Shadow Blast and minions can deal fire or necrotic damage and inflict Smoldering whenever they would crit.',
+            'Your shadow minions become flaming dragon wyrmling shadows.'
+        ],
+    },
+    // meta: {
+    // },
+    // higherLevel: '',
+    source: 'Heroes p.47',
+};
+
+export default ability;

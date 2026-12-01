@@ -9,11 +9,15 @@ type KeywordDefinition = {
 export const keywordMap: Record<string, KeywordDefinition> = {
     // damages
     'acid': { colour: 'green', icon: 'intrinsical/damage/acid' },
-    'cold': { colour: 'cyan', icon: 'intrinsical/damage/cold' },
+    'ice': { colour: 'cyan', icon: 'intrinsical/damage/cold',
+        aliases: [
+            'cold', // 5.5e
+        ],
+    },
     'fire': { colour: 'red', icon: 'intrinsical/damage/fire' },
     'force': { colour: 'purple', icon: 'intrinsical/damage/force' },
     'lightning': { colour: '#cb8747', icon: 'intrinsical/damage/lightning' },
-    'necrotic': { colour: 'black', icon: 'intrinsical/damage/necrotic' },
+    'necrotic': { colour: 'purple', icon: 'intrinsical/damage/necrotic' },
     'poison': { colour: 'darkgreen', icon: 'intrinsical/damage/poison' },
     'psychic': { colour: 'magenta', icon: 'intrinsical/damage/psychic' },
     'radiant': { colour: 'gold', icon: 'intrinsical/damage/radiant' },
@@ -73,6 +77,10 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'd10': { colour: 'var(--keywordColour)', icon: 'intrinsical/dice/d10' },
     'd12': { colour: 'var(--keywordColour)', icon: 'intrinsical/dice/d12' },
     'd20': { colour: 'var(--keywordColour)', icon: 'intrinsical/dice/d20' },
+    'hit die': {
+        colour: 'var(--keywordColour)',
+        aliases: ['hit dice',],
+    },
     'advantage': { colour: 'green', icon: 'intrinsical/dice/advantage' },
     'disadvantage': { colour: 'red', icon: 'intrinsical/dice/disadvantage' },
     'emphasis': { colour: '#ff00ff', icon: 'razzula/dice/emphasis' },
@@ -148,9 +156,13 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'reaction': { colour: '#ff69b4', icon: 'razula/action/reaction' },
 
     // spells
-    'magic': { colour: 'var(--spell-colour)' },
+    'magic': {
+        colour: 'var(--spell-colour)',
+        aliases: [
+            'spell', 'cast',
+        ],
+    },
     'shield': { colour: 'var(--spell-colour)' },
-    'spell': { colour: 'var(--spell-colour)' },
 
     // NIMBLE
 
@@ -179,8 +191,28 @@ export const keywordMap: Record<string, KeywordDefinition> = {
             'fury', 'fury die', 'fury dice',
         ],
     },
+    'raging': {
+        colour: '#9b2818', alt: '#000000',
+    },
 
-    'songweaver': { colour: '#ff00ff', icon: 'intrinsical/class/bard' },
+    'songweaver': {
+        colour: '#ff00ff',
+        icon: 'intrinsical/class/bard',
+    },
+    'vicious mockery': {
+        colour: '#ff00ff',
+        aliases: ['Vicious Mockery', 'Songweaver’s Inspiration'],
+    },
+
+    'shadowmancer': { colour: 'purple', icon: 'intrinsical/class/warlock' },
+    'shadow minion': {
+        colour: 'purple',
+        aliases: [
+            'shadow minions', 'minions',
+            'Shadow Blast',
+        ],
+    },
+
     'shepherd': { colour: 'lightblue', icon: 'intrinsical/class/cleric' },
     'stormshifter': { colour: 'lightgreen', icon: 'intrinsical/class/druid' },
     'champion': { colour: '#58180d', icon: 'intrinsical/class/fighter' },
@@ -193,8 +225,9 @@ export const keywordMap: Record<string, KeywordDefinition> = {
 
     // rests
     'safe rest': { colour: 'green' },
-    'long rest': { colour: 'blue' },
-    'short rest': { colour: 'red' },
+    'long rest': { colour: 'green' },
+    'short rest': { colour: '#17dada' },
+    'field rest': { colour: '#17dada' },
 
     // conditions
     'dying': { colour: 'red', icon: 'intrinsical/ability/constitution' },

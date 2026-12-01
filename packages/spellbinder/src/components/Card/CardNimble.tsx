@@ -274,10 +274,10 @@ export function CardNimble({
             {higherLevel && (
                 <div className='nimbleUpcast'>
                     <span className='nimbleUpcastLabel'>
-                        {type === 'spell' ? 'UPCAST' : 'HIGH LEVELS'}
+                        {/* {type === 'spell' ? 'UPCAST' : 'HIGH LEVELS'} */}
                     </span>
                     <div className='nimbleUpcastText'>
-                        {parseMarkdown(higherLevel, accentColour)}
+                        * {parseMarkdown(higherLevel, accentColour)}
                     </div>
                 </div>
             )}
