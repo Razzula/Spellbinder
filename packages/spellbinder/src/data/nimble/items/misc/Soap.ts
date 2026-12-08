@@ -7,7 +7,7 @@ const ability: AbilityNimble = {
     system: 'nimble',
 
     type: 'item',
-    name: 'Manacles',
+    name: 'Soap',
     school: 'Misc',
     description: {
         flavour: 'Useless.',
