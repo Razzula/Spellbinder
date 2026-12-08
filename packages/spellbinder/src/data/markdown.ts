@@ -28,27 +28,31 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'piercing': { colour: 'grey', icon: 'intrinsical/damage/piercing' },
 
     // conditions
-    'blinded': { colour: 'red', icon: 'intrinsical/condition/blinded' },
-    'charmed': { colour: 'red', icon: 'intrinsical/condition/charmed' },
-    'deafened': { colour: 'red', icon: 'intrinsical/condition/deafened' },
-    'exhaustion': { colour: 'red', icon: 'intrinsical/condition/exhaustion' },
-    'frightened': { colour: 'red', icon: 'intrinsical/condition/frightened' },
-    'grappled': { colour: 'red', icon: 'intrinsical/condition/grappled' },
-    'incapacitated': { colour: 'red', icon: 'intrinsical/condition/incapacitated' },
-    'invisible': { colour: 'lightblue', icon: 'intrinsical/condition/invisible' },
-    'paralyzed': { colour: 'red', icon: 'intrinsical/condition/paralyzed' },
-    'petrified': { colour: 'red', icon: 'intrinsical/condition/petrified' },
-    'poisoned': { colour: 'red', icon: 'intrinsical/condition/poisoned' },
-    'prone': { colour: 'red', icon: 'intrinsical/condition/prone' },
-    'restrained': { colour: 'red', icon: 'intrinsical/condition/restrained' },
-    'stunned': { colour: 'red', icon: 'intrinsical/condition/stunned' },
-    'unconscious': { colour: 'red', icon: 'intrinsical/condition/unconscious' },
+    // 'blinded': { colour: 'red', icon: 'intrinsical/condition/blinded' },
+    // 'charmed': { colour: 'red', icon: 'intrinsical/condition/charmed' },
+    // 'deafened': { colour: 'red', icon: 'intrinsical/condition/deafened' },
+    // 'exhaustion': { colour: 'red', icon: 'intrinsical/condition/exhaustion' },
+    // 'frightened': { colour: 'red', icon: 'intrinsical/condition/frightened' },
+    // // 'grappled': { colour: 'red', icon: 'intrinsical/condition/grappled' },
+    // 'incapacitated': { colour: 'red', icon: 'intrinsical/condition/incapacitated' },
+    // 'invisible': { colour: 'lightblue', icon: 'intrinsical/condition/invisible' },
+    // 'paralyzed': { colour: 'red', icon: 'intrinsical/condition/paralyzed' },
+    // 'petrified': { colour: 'red', icon: 'intrinsical/condition/petrified' },
+    // 'poisoned': { colour: 'red', icon: 'intrinsical/condition/poisoned' },
+    // 'prone': { colour: 'red', icon: 'intrinsical/condition/prone' },
+    // 'restrained': { colour: 'red', icon: 'intrinsical/condition/restrained' },
+    // 'stunned': { colour: 'red', ico n: 'intrinsical/condition/stunned' },
+    // 'unconscious': { colour: 'red', icon: 'intrinsical/condition/unconscious' },
 
-    'bloodied': { colour: 'red', icon: 'intrinsical/ability/constitution' },
+    // 'bloodied': { colour: 'red', icon: 'intrinsical/ability/constitution' },
 
     'immunity': { colour: 'green', icon: 'intrinsical/damage/immunity' },
-    'resistance': { colour: 'green', icon: 'intrinsical/damage/resistance' },
-    'vulnerability': { colour: 'red', icon: 'intrinsical/damage/vulnerability' },
+    'resistance': { colour: 'green', icon: 'intrinsical/damage/resistance',
+        aliases: ['resistant'],
+    },
+    'vulnerability': { colour: 'red', icon: 'intrinsical/damage/vulnerability',
+        aliases: ['vulnerable'],
+    },
 
     // area of effect
     'circle': { colour: 'var(--keywordColour)', icon: 'intrinsical/target/circle' },
@@ -122,24 +126,25 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'checkpoint': { colour: '#17dada' },
 
     // standard attacks
-    'attack': { colour: 'var(--keywordColour)' },
-    'dash': { colour: 'var(--keywordColour)' },
-    'disengage': { colour: 'var(--keywordColour)' },
-    'dodge': { colour: 'var(--keywordColour)' },
-    'help': { colour: 'var(--keywordColour)' },
-    'hide': { colour: 'var(--keywordColour)' },
-    'ready': { colour: 'var(--keywordColour)' },
-    'search': { colour: 'var(--keywordColour)' },
-    'improvise': { colour: 'var(--keywordColour)' },
-    'interact': { colour: 'var(--keywordColour)' },
-    'study': { colour: 'var(--keywordColour)' },
-    'influence': { colour: 'var(--keywordColour)' },
+    'attack': { colour: 'var(--standard-colour)',
+        aliases: ['attacks', 'attacked',],
+    },
+    // 'dash': { colour: 'var(--standard-colour)' },
+    'disengage': { colour: 'var(--standard-colour)' },
+    // 'dodge': { colour: 'var(--standard-colour)' },
+    'help': { colour: 'var(--standard-colour)' },
+    // 'hide': { colour: 'var(--standard-colour)' },
+    // 'ready': { colour: 'var(--standard-colour)' },
+    // 'search': { colour: 'var(--standard-colour)' },
+    // 'improvise': { colour: 'var(--standard-colour)' },
+    // 'interact': { colour: 'var(--standard-colour)' },
+    // 'study': { colour: 'var(--standard-colour)' },
+    // 'influence': { colour: 'var(--standard-colour)' },
 
-    'unarmed': { colour: 'var(--keywordColour)' },
-    'strike': { colour: 'var(--keywordColour)' },
-    'strikes': { colour: 'var(--keywordColour)' },
-    'attacks': { colour: 'var(--keywordColour)' },
-    'opportunity': { colour: 'var(--keywordColour)' },
+    'unarmed strike': { colour: 'var(--keywordColour)',
+        aliases: ['unarmed strikes',],
+    },
+    'opportunity attack': { colour: 'var(--keywordColour)' },
 
     // misc.
     'proficiency': { colour: 'green', icon: 'intrinsical/proficiency/proficient' },
@@ -150,16 +155,21 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'failed': { colour: 'red' },
     'fails': { colour: 'red' },
 
-    'bonus': { colour: '#ffa500', icon: 'razula/action/bonus action' },
-    'action': { colour: 'green', icon: 'razula/action/action' },
-    'actions': { colour: 'green', icon: 'razula/action/action' },
-    'reaction': { colour: '#ff69b4', icon: 'razula/action/reaction' },
+    'bonus': { colour: '#ffa500', icon: 'razula/action/bonus action',
+        aliases: ['bonus action', 'bonus actions',],
+    },
+    'action': { colour: 'green', icon: 'razula/action/action',
+        aliases: ['actions', 'free action', 'action point', 'action points',],
+    },
+    'reaction': { colour: '#ff69b4', icon: 'razula/action/reaction',
+        aliases: ['free reaction',],
+    },
 
     // spells
     'magic': {
         colour: 'var(--spell-colour)',
         aliases: [
-            'spell', 'cast',
+            'spell', 'spells', 'cast', 'spell tier', 'cantrip', 'manna', 'spellcasting focus',
         ],
     },
     'shield': { colour: 'var(--spell-colour)' },
@@ -167,8 +177,12 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     // NIMBLE
 
     // standard keywords
-    'die': { colour: 'var(--keywordColour)' },
-    'dice': { colour: 'var(--keywordColour)' },
+    'ability': { colour: 'var(--keywordColour)',
+        aliases: ['abilities', 'ability check', 'ability checks'],
+    },
+    'die': { colour: 'var(--keywordColour)',
+        aliases: ['dice'],
+    },
     'armour': { colour: 'var(--keywordColour)' },
     'speed': { colour: 'var(--keywordColour)' },
     'initiative': { colour: 'var(--keywordColour)' },
@@ -176,12 +190,49 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     // standard attacks
     'assess': { colour: 'var(--keywordColour)' },
     'cast': { colour: 'var(--keywordColour)' },
-    'defend': { colour: 'var(--keywordColour)' },
-    'interpose': { colour: 'var(--keywordColour)' },
-    'move': { colour: 'var(--keywordColour)' },
+    'defend': { colour: 'var(--keywordColour)',
+        aliases: ['defending'], },
+    'interpose': { colour: 'var(--keywordColour)',
+        aliases: ['interposing'],
+    },
+    'move': { colour: 'var(--keywordColour)',
+        aliases: ['moved', 'push'],
+    },
 
-    'moved': { colour: 'var(--keywordColour)' },
-    'attacked': { colour: 'var(--keywordColour)' },
+    // conditions
+    'blinded': { colour: 'red', icon: 'intrinsical/condition/blinded',
+        aliases: ['blind', 'blinding',],
+    },
+    'bloodied': { colour: 'red', icon: 'intrinsical/ability/constitution' },
+    'charmed': { colour: 'red', icon: 'intrinsical/condition/charmed' },
+    'dazed': { colour: 'red', icon: 'intrinsical/condition/dazed' },
+    'dying': { colour: 'red', icon: 'intrinsical/ability/constitution' },
+    'frightened': { colour: 'red', icon: 'intrinsical/condition/frightened',
+        aliases: ['fear',],
+    },
+    'grappled': { colour: 'red', icon: 'intrinsical/condition/grappled',
+        aliases: ['grappling', 'grapple',],
+    },
+    'hampered': { colour: 'red', icon: 'intrinsical/condition/hampered' },
+    'incapacitated': { colour: 'red', icon: 'intrinsical/condition/incapacitated' },
+    'invisible': { colour: 'lightblue', icon: 'intrinsical/condition/invisible' },
+    'petrified': { colour: 'red', icon: 'intrinsical/condition/petrified' },
+    'poisoned': { colour: 'red', icon: 'intrinsical/condition/poisoned' },
+    'prone': { colour: 'red', icon: 'intrinsical/condition/prone' },
+    'restrained': { colour: 'red', icon: 'intrinsical/condition/restrained',
+        aliases: ['restrain', 'restraining',],
+    },
+    'riding': { colour: 'red', icon: 'intrinsical/condition/riding' },
+    'slowed': { colour: 'red', icon: 'intrinsical/condition/slowed' },
+    'taunted': { colour: 'red', icon: 'intrinsical/condition/taunted' },
+    'wounded': { colour: 'red', icon: 'intrinsical/ability/constitution',
+        aliases: ['wound', 'wounds'],
+    },
+
+    // minor statues
+    'smoldering': { colour: 'red', icon: 'intrinsical/damage/fire' },
+    'charged': { colour: '#cb8747', icon: 'intrinsical/damage/lightning' },
+    'distracted': { colour: 'magenta', icon: 'intrinsical/damage/psychic' },
 
     // Nimble classes
     'berserker': {
@@ -208,27 +259,56 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'shadow minion': {
         colour: 'purple',
         aliases: [
-            'shadow minions', 'minions',
+            'Summon Shadows', 'shadow minions', 'minions',
             'Shadow Blast',
+            'Holy Blast', 'Conscription',
         ],
     },
 
     'shepherd': { colour: 'lightblue', icon: 'intrinsical/class/cleric' },
+
     'stormshifter': { colour: 'lightgreen', icon: 'intrinsical/class/druid' },
+    'beastshift': { colour: 'lightgreen', icon: 'intrinsical/class/druid',
+        aliases: ['beastshift charge', 'beastshift charges', 'beastshifting', 'beastshifted',],
+    },
+    'direbeast forms': { colour: 'lightgreen',
+        aliases: ['fearsome beast', 'beast of the pack', 'beast of nightmares'],
+    },
+
     'champion': { colour: '#58180d', icon: 'intrinsical/class/fighter' },
     'zephyr': { colour: 'darkblue', icon: 'intrinsical/class/monk' },
-    'oathsworn': { colour: 'orange', icon: 'intrinsical/class/paladin' },
+    'oathsworn': { colour: 'orange', icon: 'intrinsical/class/paladin',
+        aliases: [
+            'judgment die', 'judgment dice',
+            'healing power',
+        ],
+    },
+    'radiant judgment': { colour: 'orange', },
+
     'hunter': { colour: 'darkgreen', icon: 'intrinsical/class/ranger' },
     'cheat': { colour: 'darkgrey', icon: 'intrinsical/class/rogue' },
     'mage': { colour: 'blue', icon: 'intrinsical/class/wizard' },
 
 
+    // damage
+    'wind': { colour: 'grey', icon: 'intrinsical/damage/thunder' },
+
     // rests
-    'safe rest': { colour: 'green' },
+    'safe rest': { colour: 'green',
+        aliases: ['safe rests', 'safe resting', 'safe rested'],
+     },
     'long rest': { colour: 'green' },
     'short rest': { colour: '#17dada' },
-    'field rest': { colour: '#17dada' },
+    'field rest': { colour: '#17dada',
+        aliases: ['field rests', 'field resting', 'field rested'],
+    },
+    'temp hp': { colour: '#17dada', },
 
-    // conditions
-    'dying': { colour: 'red', icon: 'intrinsical/ability/constitution' },
+    // 
+    'rushed attack': { colour: '#ff0000' },
+
+    // FLAGS
+    'american': { colour: '#ff0000',
+        aliases: ['armor', 'mana', 'color'],
+    },
 };

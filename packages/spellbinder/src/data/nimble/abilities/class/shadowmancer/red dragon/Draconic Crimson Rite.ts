@@ -8,7 +8,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Rider Effect',
     },  
-    school: 'Shadowmancer Pact of the Red Dragon',
+    school: 'Shadowmancer Pact of the Red Dragon 3',
     description: {
         flavour: '*Your Patron grants you knowledge of Fire.*',
         body: [

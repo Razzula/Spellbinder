@@ -23,7 +23,7 @@ function getContrastRatio(foreground: string, background: string): number | null
         }
 
         const rgb = colour.match(
-            /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i
+            /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i,
         );
 
         if (rgb) {
@@ -76,41 +76,58 @@ function getBestContrastColour(background: string): string {
     return whiteContrast >= blackContrast ? '#ffffff' : '#000000';
 }
 
-function resolveColour(colour: string): string | null {
+function resolveColour(
+    colour: string,
+    parent?: HTMLElement | null,
+): string | null {
+    if (
+        !parent ||
+        typeof document === 'undefined' ||
+        typeof document.createElement !== 'function' ||
+        typeof getComputedStyle !== 'function' ||
+        typeof parent.appendChild !== 'function'
+    ) {
+        return colour;
+    }
+
     const element = document.createElement('span');
-
-    element.style.color = colour;
-
-    if (!element.style.color) return null;
 
     element.style.position = 'absolute';
     element.style.visibility = 'hidden';
+    element.style.color = colour;
 
-    document.body.appendChild(element);
+    try {
+        parent.appendChild(element);
 
-    const resolved = getComputedStyle(element).color;
-
-    element.remove();
-
-    return resolved || null;
+        return getComputedStyle(element).color || null;
+    } catch {
+        return null;
+    } finally {
+        if (element.parentNode === parent) {
+            parent.removeChild(element);
+        }
+    }
 }
 
 function renderKeyword(
     display: string,
     keyword: typeof keywordMap[string],
     backgroundColour?: string,
+    followingCharacter = '',
+    parent?: HTMLElement | null,
 ): React.ReactNode {
     const colour = keyword.colour
-        ? resolveColour(keyword.colour) ?? 'inherit'
+        ? resolveColour(keyword.colour, parent) ?? 'inherit'
         : 'inherit';
 
     const alt = keyword.alt
-        ? resolveColour(keyword.alt)
+        ? resolveColour(keyword.alt, parent)
         : null;
 
-    const background = backgroundColour
-        ? resolveColour(backgroundColour)
-        : null;
+    const background = resolveColour(
+        backgroundColour ?? 'var(--backgroundColour)',
+        parent,
+    );
 
     const contrast = background && keyword.colour
         ? getContrastRatio(colour, background)
@@ -119,25 +136,32 @@ function renderKeyword(
     const altContrast = background && alt
         ? getContrastRatio(alt, background)
         : null;
+    
+    console.log(display, colour, contrast);
 
-    if (contrast === null || contrast >= 2) {
+    const renderIcon = (iconColour: string) =>
+        keyword.icon ? (
+            <Icon
+                name={keyword.icon}
+                className='icon'
+                style={{
+                    width: '1.1em',
+                    height: '1.1em',
+                    fill: iconColour,
+                    margin: /^[a-zA-Z0-9_\(]$/.test(followingCharacter)
+                        ? '0 0.2rem 0 0'
+                        : 0,
+                    padding: 0,
+                    verticalAlign: 'middle',
+                }}
+            />
+        ) : null;
+
+    if (contrast === null || contrast >= 1.7) {
         return (
             <span style={{ color: colour }}>
                 {display}
-                {keyword.icon && (
-                    <>
-                        {' '}
-                        <Icon
-                            name={keyword.icon}
-                            className='icon'
-                            style={{
-                                width: '1.1em',
-                                height: '1.1em',
-                                fill: colour,
-                            }}
-                        />
-                    </>
-                )}
+                {renderIcon(colour)}
             </span>
         );
     }
@@ -146,20 +170,7 @@ function renderKeyword(
         return (
             <span style={{ color: alt }}>
                 {display}
-                {keyword.icon && (
-                    <>
-                        {' '}
-                        <Icon
-                            name={keyword.icon}
-                            className='icon'
-                            style={{
-                                width: '1.1em',
-                                height: '1.1em',
-                                fill: alt,
-                            }}
-                        />
-                    </>
-                )}
+                {renderIcon(alt)}
             </span>
         );
     }
@@ -173,20 +184,7 @@ function renderKeyword(
             }}
         >
             {display}
-            {keyword.icon && (
-                <>
-                    {' '}
-                    <Icon
-                        name={keyword.icon}
-                        className='icon'
-                        style={{
-                            width: '1.1em',
-                            height: '1.1em',
-                            fill: 'currentColor',
-                        }}
-                    />
-                </>
-            )}
+            {renderIcon('currentColor')}
         </span>
     );
 }
@@ -194,22 +192,26 @@ function renderKeyword(
 export function parseMarkdown(
     text: string,
     backgroundColour?: string,
+    parent?: HTMLElement | null,
 ): React.ReactNode {
-    // ^ represents a literal asterisk rather than Markdown.
+    if (!text) return null;
+
+    // Protect every caret so its replacement cannot become Markdown.
     const escapedText = text.replace(/\^/g, '\uE000');
 
-    return escapedText
-        .split(/(\*\*[^*]+\*\*|\*[^*]+\*|__[^_]+__|~~[^~]+~~|`[^`]+`|{[^}]+}|\[[^\]]+\]|\([^()]+\))/g)
-        .map((part, i) => {
-            const restoreAsterisks = (value: string) =>
-                value.replace(/\uE000/g, '*');
+    const restoreAsterisks = (value: string) =>
+        value.replace(/\uE000/g, '*');
 
+    return escapedText
+        .split(/(\\|\/|\*\*[^*]+\*\*|\*[^*]+\*|__[^_]+__|~~[^~]+~~|`[^`]+`|\([^()]+\))/g)
+        .map((part, i) => {
             if (part.startsWith('**') && part.endsWith('**')) {
                 return (
                     <strong key={i}>
                         {parseKeywords(
                             restoreAsterisks(part.slice(2, -2)),
                             backgroundColour,
+                            parent,
                         )}
                     </strong>
                 );
@@ -221,6 +223,7 @@ export function parseMarkdown(
                         {parseKeywords(
                             restoreAsterisks(part.slice(1, -1)),
                             backgroundColour,
+                            parent,
                         )}
                     </em>
                 );
@@ -232,6 +235,7 @@ export function parseMarkdown(
                         {parseKeywords(
                             restoreAsterisks(part.slice(2, -2)),
                             backgroundColour,
+                            parent,
                         )}
                     </u>
                 );
@@ -243,6 +247,7 @@ export function parseMarkdown(
                         {parseKeywords(
                             restoreAsterisks(part.slice(2, -2)),
                             backgroundColour,
+                            parent,
                         )}
                     </s>
                 );
@@ -254,6 +259,7 @@ export function parseMarkdown(
                         ({parseKeywords(
                             restoreAsterisks(part.slice(1, -1)),
                             backgroundColour,
+                            parent,
                         )})
                     </span>
                 );
@@ -264,6 +270,7 @@ export function parseMarkdown(
                     {parseKeywords(
                         restoreAsterisks(part),
                         backgroundColour,
+                        parent,
                     )}
                 </span>
             );
@@ -273,21 +280,23 @@ export function parseMarkdown(
 export function parseKeywords(
     text: string,
     backgroundColour?: string,
+    parent?: HTMLElement | null,
 ): React.ReactNode {
+    if (!text) return null;
+
     const words = text.split(/(\s+)/);
     const chunks: React.ReactNode[] = [];
 
     const normalise = (word: string) =>
         word.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-    // Expand aliases so they use their canonical keyword definition.
     const entries = Object.entries(keywordMap)
         .flatMap(([key, value]) =>
             [key, ...(value.aliases ?? [])].map((phrase) => ({
                 key: phrase.split(/\s+/).map(normalise).join(' '),
                 words: phrase.split(/\s+/).length,
                 value,
-            }))
+            })),
         )
         .sort((a, b) => b.words - a.words);
 
@@ -302,7 +311,7 @@ export function parseKeywords(
             continue;
         }
 
-        // Escape marker: #word prevents keyword highlighting.
+        // A leading # prevents keyword matching and is removed.
         if (current.startsWith('#')) {
             chunks.push(current.slice(1));
             i++;
@@ -312,7 +321,7 @@ export function parseKeywords(
         let matched: typeof entries[number] | undefined;
         let matchedLength = 0;
 
-        // Try longest phrases first.
+        // Try the longest keyword phrases first.
         for (const entry of entries) {
             const length = entry.words;
             const candidateWords: string[] = [];
@@ -379,29 +388,21 @@ export function parseKeywords(
             continue;
         }
 
-        // Reconstruct the matched phrase.
+        // Keep punctuation and original whitespace attached to the
+        // matched phrase. The icon is then separated by one space.
         const end = i + matchedLength * 2 - 1;
-        const matchedWords = words.slice(i, end + 1);
-
-        // Remove trailing punctuation from every matched word.
-        let trailing = '';
-
-        const display = matchedWords
-            .map((word) => {
-                const punctuation = word.match(/[,.!?;:)\]}]+$/);
-
-                if (!punctuation) return word;
-
-                trailing += punctuation[0];
-                return word.slice(0, -punctuation[0].length);
-            })
-            .join('');
+        const display = words.slice(i, end + 1).join('');
 
         chunks.push(
             <React.Fragment key={i}>
-                {renderKeyword(display, matched.value, backgroundColour)}
-                {trailing || ' '}
-            </React.Fragment>
+                {renderKeyword(
+                    display,
+                    matched.value,
+                    backgroundColour,
+                    words[end + 1]?.[0] ?? '',
+                    parent,
+                )}
+            </React.Fragment>,
         );
 
         i = end + 1;

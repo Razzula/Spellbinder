@@ -8,7 +8,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Rider Effect',
     },  
-    school: 'Shadowmancer Pact of the Abyssal Depths',
+    school: 'Shadowmancer Pact of the Abyssal Depths 3',
     description: {
         flavour: '*Your Patron grants you knowledge of Ice.*',
         body: [

@@ -8,7 +8,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Rider Effect',
     },  
-    school: 'Shadowmancer',
+    school: 'Shadowmancer 2',
     description: {
         flavour: '*You may steal power from your patron to cast tiered spells.*',
         body: [

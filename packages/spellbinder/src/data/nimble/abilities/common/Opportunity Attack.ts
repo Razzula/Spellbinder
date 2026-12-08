@@ -12,14 +12,14 @@ const ability: AbilityNimble = {
     description: {
         flavour: '',
         body:[
-            'If an adjacent enemy as it willingly moves away, you can make a melee attack made with disadvantage against it.',
+            'As an adjacent enemy willingly moves away, you^ can make a melee attack made with disadvantage against it.',
         ],
     },
     meta: {
         cooldown: '1/round',
         effect: 'Attack',
     },
-    higherLevel: '',
+    higherLevel: 'Monsters do *not* make opportunity attacks, only heroes can.',
     source: 'Core Rules p.14',
 };
 

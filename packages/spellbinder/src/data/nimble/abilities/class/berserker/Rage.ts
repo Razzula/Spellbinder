@@ -19,7 +19,7 @@ const ability: AbilityNimble = {
     meta: {
         cooldown: '1/turn',
     },
-    higherLevel: 'If you are already at your max, roll as normal and decide which ones to keep. ^^ Fury Dice are **#dice** when calculating damage for monster armor.',
+    higherLevel: 'If you are already at your max, roll as normal and decide which ones to keep. ^^ Fury Dice are **#dice** when calculating damage for monster armour.',
     source: 'Heroes p.8',
 };
 

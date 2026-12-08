@@ -9,7 +9,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Action',
     },  
-    school: 'Necrotic (Shadowmancer)',
+    school: 'Necrotic (Shadowmancer 1)',
     description: {
         flavour: '*Draw upon incomprehensible power to crush foes and bend the shadows to your will.*',
         body:[],

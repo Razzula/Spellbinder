@@ -1,4 +1,6 @@
 
+import React, { useState } from 'react';
+
 import { CardProps } from './Card';
 import { parseMarkdown } from '../../utils';
 import ScaledName from '../ScaledName';
@@ -19,6 +21,7 @@ export function CardNimble({
         borderColour: '#222222',
     },
 }: CardProps) {
+    const [parentElement, setParentElement] = useState<HTMLDivElement | null>(null);
 
     const {
         type,
@@ -34,39 +37,40 @@ export function CardNimble({
 
     const fillerWords = ['of', 'the', 'and', 'in', 'on', 'at', 'to', '&', 'a', 'a*'];
 
-    const nameWords = name.split(' ').map((word) => {
-        const lower = word.toLowerCase();
-        return {
-            word,
-            isFiller: fillerWords.includes(lower),
-        };
-    });
+    const nameWords = name.split(' ').map((word) => ({
+        word,
+        isFiller: fillerWords.includes(word.toLowerCase()),
+    }));
 
-    const actionType: { type: string, count: number } = {
+    const actionType: { type: string; count: number } = castingTime ? {
         type: castingTime.type,
+        count: 0,
+    } : {
+        type: type[0].toUpperCase() + type.slice(1),
         count: 0,
     };
 
-    if (['Action', 'Action2', 'Action3'].includes(castingTime.type)) {
+    if (['Action', 'Action2', 'Action3'].includes(actionType.type)) {
+        actionType.count = actionType.type === 'Action'
+            ? 1
+            : actionType.type === 'Action2'
+                ? 2
+                : 3;
         actionType.type = 'Action';
-
-        if (castingTime.type === 'Action') {
-            actionType.count = 1;
-        }
-        else if (castingTime.type === 'Action2') {
-            actionType.count = 2;
-        }
-        else if (castingTime.type === 'Action3') {
-            actionType.count = 3;
-        }
     }
 
-    const accentColour = getComputedStyle(document.documentElement)
-        .getPropertyValue(`--${type}-colour`)
-        .trim();
+    const accentColour = parentElement
+        ? getComputedStyle(document.documentElement)
+            .getPropertyValue(`--${type}-colour`)
+            .trim()
+        : `var(--${type}-colour)`;
+
+    const parse = (text: string, backgroundColour?: string) =>
+        parseMarkdown(text, backgroundColour, parentElement);
 
     return (
         <div
+            ref={setParentElement}
             className='coreblock nimble'
             style={{
                 '--backgroundColour': style?.backgroundColour,
@@ -76,10 +80,8 @@ export function CardNimble({
                 '--borderColour': style?.borderColour,
             } as React.CSSProperties}
         >
-
-            {/* TOP LINE: ACTIONS, LEVEL AND TAGS */}
+            {/* TOP LINE */}
             <div className='nimbleTopline'>
-
                 <div className='nimbleAction meta major'>
                     {Array.from(
                         { length: Math.max(actionType.count, 1) },
@@ -94,54 +96,44 @@ export function CardNimble({
                                     verticalAlign: '-0.125em',
                                 }}
                             />
-                        )
+                        ),
                     )}
+
                     <span>{actionType.type}</span>
-                    {castingTime.time && (
+
+                    {castingTime?.time && (
                         <span className='nimbleMinor'>
                             ({castingTime.time})
                         </span>
                     )}
-                    {!castingTime.time &&
+
+                    {!castingTime?.time &&
                         ['Action', 'Bonus Action', 'Reaction'].includes(actionType.type) && (
                             <span className='nimbleMinor'>
                                 (<Icon name='intrinsical/action/instantaneous' />)
                             </span>
-                        )
-                    }
+                        )}
                 </div>
 
                 <div className='nimbleHeaderRight'>
                     {type === 'spell' && (
                         <div className='nimbleLevel level'>
-                            {level === 0 ? 'CANTRIP' : level !== undefined ? `TIER ${level}` : '?'}
+                            {level === 0
+                                ? 'CANTRIP'
+                                : level !== undefined
+                                    ? `TIER ${level}`
+                                    : '?'}
                         </div>
                     )}
 
                     <div className='nimbleTags'>
                         {school && (
                             <span className='nimbleTag nimbleSchool'>
-                                {parseMarkdown(school)}
-                            </span>
-                        )}
-
-                        {meta?.area && (
-                            <span
-                                className='nimbleTag nimbleAoE'
-                                title={meta.area}
-                            >
-                                AoE
-                            </span>
-                        )}
-
-                        {meta?.concentration && (
-                            <span className='nimbleTag'>
-                                Concentration
+                                {parse(school)}
                             </span>
                         )}
                     </div>
                 </div>
-
             </div>
 
             {/* TITLE */}
@@ -163,7 +155,8 @@ export function CardNimble({
                                             {word.slice(1).toUpperCase()}
                                         </span>
                                     </>
-                                )}{' '}
+                                )}
+                                {' '}
                             </span>
                         ))}
                     </ScaledName>
@@ -179,27 +172,23 @@ export function CardNimble({
 
             <FancyHR />
 
-            {/* DESCRIPTION: FLAVOUR FIRST */}
+            {/* DESCRIPTION */}
             <div className='nimbleContent'>
-
                 <ScaledBody>
                     <div className='description'>
-
                         {description.flavour && (
                             <div className='descriptionLine flavour nimbleFlavour'>
-                                {parseMarkdown(description.flavour)}
+                                {parse(description.flavour)}
                             </div>
                         )}
 
                         {description.body.map((line, i) => (
                             <div key={i} className='descriptionLine'>
-                                {parseMarkdown(line)}
+                                {parse(line)}
                             </div>
                         ))}
-
                     </div>
                 </ScaledBody>
-
             </div>
 
             {/* DETAILS */}
@@ -208,64 +197,83 @@ export function CardNimble({
                     <FancyHR />
 
                     <div className='metablock'>
-
-                        {meta?.cooldown && (
+                        {meta.cooldown && (
                             <div>
-                                <strong>Cooldown:</strong> {parseMarkdown(meta.cooldown)}
+                                <strong>Cooldown:</strong> {parse(meta.cooldown)}
                             </div>
                         )}
 
-                        {meta?.range && (
+                        {meta.target && (
                             <div>
-                                <strong>Range:</strong> {parseMarkdown(meta.range)}
+                                <strong>Target:</strong> {parse(meta.target)}
                             </div>
                         )}
 
-                        {meta?.reach && (
+                        {meta.range && (
                             <div>
-                                <strong>Reach:</strong> {parseMarkdown(meta.reach)}
+                                <strong>Range:</strong> {parse(meta.range)}
                             </div>
                         )}
 
-                        {meta?.duration && (
+                        {meta.reach && (
                             <div>
-                                <strong>Duration:</strong> {meta.duration}
+                                <strong>Reach:</strong> {parse(meta.reach)}
                             </div>
                         )}
 
-                        {meta?.concentration && (
+                        {meta.duration && (
                             <div>
-                                <strong>Concentration:</strong> Yes
+                                <strong>Duration:</strong> {parse(meta.duration)}
+                            </div>
+                        )}
+                        {meta.concentration && (
+                            <div>
+                                <strong>Concentration:</strong> {parse(meta.concentration)}
                             </div>
                         )}
 
-                        {meta?.save && (
+                        {meta.save && (
                             <div>
-                                <strong>Save:</strong> {meta.save}
+                                <strong>Save:</strong> {parse(meta.save)}
                             </div>
                         )}
 
-                        {meta?.effect && (
+                        {meta.effect && (
                             <div>
-                                <strong>Effect:</strong> {parseMarkdown(meta.effect)}
+                                <strong>Effect:</strong> {parse(meta.effect)}
                             </div>
                         )}
 
-                        {meta?.damage && (
+                        {meta.damage && (
                             <div>
-                                <strong>Damage:</strong> {parseMarkdown(meta.damage.amount)}
+                                <strong>Damage:</strong> {parse(meta.damage.amount)}
                                 {meta.damage.type && (
-                                    <span> ({parseMarkdown(meta.damage.type)})</span>
+                                    <span> ({parse(meta.damage.type)})</span>
                                 )}
                             </div>
                         )}
 
-                        {meta?.resource && (
+                        {meta.resource && (
                             <div>
-                                <strong>Cost:</strong> {parseMarkdown(meta.resource)}
+                                <strong>Cost:</strong> {parse(meta.resource)}
                             </div>
                         )}
 
+                        {meta.properties && (
+                            <div>
+                                <strong>Properties:</strong> {meta.properties.map((prop, i) => (
+                                    <span key={i}>
+                                        {parse(prop)}
+                                        {i < meta.properties!.length - 1 && ', '}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
+                        {meta.value && (
+                            <div>
+                                <strong>Value:</strong> {parse(meta.value)}
+                            </div>
+                        )}
                     </div>
                 </div>
             )}
@@ -276,12 +284,12 @@ export function CardNimble({
                     <span className='nimbleUpcastLabel'>
                         {/* {type === 'spell' ? 'UPCAST' : 'HIGH LEVELS'} */}
                     </span>
+
                     <div className='nimbleUpcastText'>
-                        * {parseMarkdown(higherLevel, accentColour)}
+                        * {parse(higherLevel, accentColour)}
                     </div>
                 </div>
             )}
-
         </div>
     );
 }

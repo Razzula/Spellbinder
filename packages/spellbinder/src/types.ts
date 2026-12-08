@@ -46,10 +46,10 @@ export type Ability5e = AbilityCore & {
 };
 
 export type AbilityNimble = AbilityCore & {
-    type: 'standard' | 'ability' | 'spell' | 'item';
+    type: 'standard' | 'ability' | 'spell' | 'item' | 'passive' | 'monster' | 'condition';
     name: string;
-    castingTime: {
-        type: 'Action' | 'Action2' | 'Action3' | 'Reaction' | 'Free Action' | 'Free Reaction' | 'Rider Effect' | 'Response' ;
+    castingTime?: {
+        type: 'Action' | 'Action2' | 'Action3' | 'Reaction' | 'Free Action' | 'Free Reaction' | 'Rider Effect' | 'Response' | 'Passive';
         time?: string;
     };
     school: string;
@@ -67,16 +67,18 @@ export type AbilityNimble = AbilityCore & {
             amount: string;
         };
 
-        concentration?: true;
+        concentration?: string;
+        duration?: string;
 
         reach?: string;
         range?: string;
         target?: string;
         
-        area?: string;
-        duration?: string;
-        save?: string;
+        value?: string;
         properties?: string[];
+
+        area?: string;
+        save?: string;
     };
     level?: number;
     higherLevel?: string;

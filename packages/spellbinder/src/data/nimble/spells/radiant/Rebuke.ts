@@ -20,7 +20,7 @@ const ability: AbilityNimble = {
     meta: {
         target: '1',
         reach: '4^',
-        damage: { type: '', amount: '1d6' },
+        damage: { type: 'Radiant, ignoring armour', amount: '1d6' },
     },
     higherLevel: '+2 damage every 5 levels.',
     source: 'Core Rules p.50',
