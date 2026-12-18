@@ -13,8 +13,8 @@ const ability: AbilityNimble = {
     description: {
         // flavour: '',
         body:[
-            'Can’t do anything.',
-            'Attacks against you have advantage, and melee attacks that hit, crit.',
+            'Cannot do anything.',
+            'Attacks against you have advantage, and melee attacks which hit automatically crit.',
         ],
     },
     // meta: {

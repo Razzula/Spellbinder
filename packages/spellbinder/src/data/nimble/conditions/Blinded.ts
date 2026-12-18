@@ -13,8 +13,8 @@ const ability: AbilityNimble = {
     description: {
         // flavour: '',
         body:[
-            'Can’t see.',
-            'Attacks against you have advantage, and your attacks have disadvantage',
+            'Cannot see.',
+            'Attacks against you have advantage, and your attacks have disadvantage.',
         ],
     },
     // meta: {

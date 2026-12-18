@@ -13,12 +13,12 @@ const ability: AbilityNimble = {
     description: {
         // flavour: '',
         body:[
-            'Has any Wounds (typically 6 Wounds and a hero is dead).',
+            'Has any number of Wounds^.',
         ],
     },
     // meta: {
     // },
-    higherLevel: '',
+    higherLevel: 'Typically 6 Wounds and a hero is dead.',
     source: 'Core Rules p.11',
 };
 

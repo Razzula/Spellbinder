@@ -4,7 +4,7 @@ const ability: AbilityNimble = {
     system: 'nimble',
 
     type: 'passive',
-    name: 'Down Payment',
+    name: 'Deposit Paid',
     school: 'Quirk (Shadowmancer)',
     description: {
         flavour: 'Your soul is no longer your own. Not all of it, at least. Continue down this path, and you might find there\'s nothing left to sell.',

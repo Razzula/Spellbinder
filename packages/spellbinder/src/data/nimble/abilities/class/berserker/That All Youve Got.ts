@@ -4,7 +4,7 @@ const ability: AbilityNimble = {
     system: 'nimble',
 
     type: 'ability',
-    name: 'That All You\'ve Got!?',
+    name: 'That All You Got!?',
     castingTime: {
         type: 'Response',
     },

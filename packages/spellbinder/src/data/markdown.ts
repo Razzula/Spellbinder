@@ -181,7 +181,10 @@ export const keywordMap: Record<string, KeywordDefinition> = {
         aliases: ['abilities', 'ability check', 'ability checks'],
     },
     'die': { colour: 'var(--keywordColour)',
-        aliases: ['dice'],
+        aliases: ['dice', 'damage die', 'damage dice',],
+    },
+    'crit': { colour: 'var(--keywordColour)',
+        aliases: ['crits', 'critical hit', 'exploding crit'],
     },
     'armour': { colour: 'var(--keywordColour)' },
     'speed': { colour: 'var(--keywordColour)' },
@@ -196,7 +199,7 @@ export const keywordMap: Record<string, KeywordDefinition> = {
         aliases: ['interposing'],
     },
     'move': { colour: 'var(--keywordColour)',
-        aliases: ['moved', 'push'],
+        aliases: ['moved', 'push', 'movement'],
     },
 
     // conditions

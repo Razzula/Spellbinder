@@ -136,7 +136,7 @@ function renderKeyword(
     const altContrast = background && alt
         ? getContrastRatio(alt, background)
         : null;
-    
+
     console.log(display, colour, contrast);
 
     const renderIcon = (iconColour: string) =>
@@ -150,7 +150,7 @@ function renderKeyword(
                     fill: iconColour,
                     margin: /^[a-zA-Z0-9_\(]$/.test(followingCharacter)
                         ? '0 0.2rem 0 0'
-                        : 0,
+                        : '0 0 0 0.1rem',
                     padding: 0,
                     verticalAlign: 'middle',
                 }}
@@ -159,7 +159,7 @@ function renderKeyword(
 
     if (contrast === null || contrast >= 1.7) {
         return (
-            <span style={{ color: colour }}>
+            <span style={{ color: colour, display: 'inline-flex', alignItems: 'center', }}>
                 {display}
                 {renderIcon(colour)}
             </span>
@@ -168,7 +168,7 @@ function renderKeyword(
 
     if (alt && altContrast !== null && altContrast >= 2) {
         return (
-            <span style={{ color: alt }}>
+            <span style={{ color: alt, display: 'inline-flex', alignItems: 'center', }}>
                 {display}
                 {renderIcon(alt)}
             </span>
@@ -181,6 +181,7 @@ function renderKeyword(
             style={{
                 backgroundColor: colour,
                 color: getBestContrastColour(colour),
+                display: 'inline-flex', alignItems: 'center',
             }}
         >
             {display}
@@ -200,7 +201,9 @@ export function parseMarkdown(
     const escapedText = text.replace(/\^/g, '\uE000');
 
     const restoreAsterisks = (value: string) =>
-        value.replace(/\uE000/g, '*');
+        value
+            .replace(/\uE000/g, '*')
+            .replace(/--/g, '—');
 
     return escapedText
         .split(/(\\|\/|\*\*[^*]+\*\*|\*[^*]+\*|__[^_]+__|~~[^~]+~~|`[^`]+`|\([^()]+\))/g)
@@ -319,17 +322,17 @@ export function parseKeywords(
         }
 
         let matched: typeof entries[number] | undefined;
-        let matchedLength = 0;
+        let matchedEnd = i;
 
         // Try the longest keyword phrases first.
         for (const entry of entries) {
-            const length = entry.words;
             const candidateWords: string[] = [];
-
+            let end = i;
             let valid = true;
 
-            for (let j = 0; j < length; j++) {
-                const token = words[i + j * 2];
+            for (let j = 0; j < entry.words; j++) {
+                const tokenIndex = i + j * 2;
+                const token = words[tokenIndex];
 
                 if (
                     token === undefined ||
@@ -340,10 +343,8 @@ export function parseKeywords(
                     break;
                 }
 
-                // Punctuation is allowed at the end of a phrase,
-                // but not between its words.
                 if (
-                    j < length - 1 &&
+                    j < entry.words - 1 &&
                     /[^a-zA-Z0-9]$/.test(token)
                 ) {
                     valid = false;
@@ -351,21 +352,24 @@ export function parseKeywords(
                 }
 
                 candidateWords.push(normalise(token));
+                end = tokenIndex;
             }
 
-            if (!valid) continue;
-
-            if (candidateWords.join(' ') === entry.key) {
+            if (
+                valid &&
+                candidateWords.join(' ') === entry.key
+            ) {
                 matched = entry;
-                matchedLength = length;
+                matchedEnd = end;
                 break;
             }
         }
 
         // Handle dice notation independently.
         if (!matched) {
-            const word = normalise(current);
-            const diceMatch = word.match(/d(4|6|8|10|12|20)/);
+            const diceMatch = normalise(current).match(
+                /d(4|6|8|10|12|20)/,
+            );
 
             if (diceMatch) {
                 const keyword = keywordMap[diceMatch[0]];
@@ -377,7 +381,7 @@ export function parseKeywords(
                         value: keyword,
                     };
 
-                    matchedLength = 1;
+                    matchedEnd = i;
                 }
             }
         }
@@ -388,25 +392,31 @@ export function parseKeywords(
             continue;
         }
 
-        // Keep punctuation and original whitespace attached to the
-        // matched phrase. The icon is then separated by one space.
-        const end = i + matchedLength * 2 - 1;
-        const display = words.slice(i, end + 1).join('');
+        const display = words.slice(i, matchedEnd + 1).join('');
+
+        // Keep trailing punctuation outside the keyword styling
+        // and place it after the icon.
+        const punctuation = display.match(/([.,!?;:…'"”’)\]}]+)$/)?.[0] ?? '';
+        const keywordDisplay = punctuation
+            ? display.slice(0, -punctuation.length)
+            : display;
 
         chunks.push(
             <React.Fragment key={i}>
                 {renderKeyword(
-                    display,
+                    keywordDisplay,
                     matched.value,
                     backgroundColour,
-                    words[end + 1]?.[0] ?? '',
+                    words[matchedEnd + 1]?.[0] ?? punctuation[0] ?? '',
                     parent,
                 )}
+                {punctuation}
             </React.Fragment>,
         );
 
-        i = end + 1;
+        i = matchedEnd + 1;
     }
 
     return chunks;
 }
+

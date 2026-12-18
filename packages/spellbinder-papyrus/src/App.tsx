@@ -1,14 +1,35 @@
 // import { CardFactory, abilities } from 'spellbinder';
 import { CardFactory, abilities } from '../../spellbinder/src/index';
+import { AbilityNimble } from '../../spellbinder/src/types';
 
-import './App.css'
+import './App.css';
+import './calibration.css';
 
 function App() {
+
+    // const dummy: AbilityNimble = {
+    //     system: 'nimble',
+
+    //     type: 'dummy',
+    //     name: 'Lorem Ipsum',
+    //     school: '',
+    //     description: {
+    //         flavour: 'Dolor sit amet, consectetur adipiscing elit.',
+    //         body: [
+    //             'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    //         ],
+    //     },
+    //     // meta: {
+    //     // },
+    //     higherLevel: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+    //     source: 'Lorem Ipsum',
+    // };
+    // abilities.Dummy = dummy;
 
     const characters = {
         "Andreas": {
             cards: [
-                // "Attack",
+                "Attack",
                 // "Cast Spell",
                 // "Move",
                 // "Assess",
@@ -18,7 +39,7 @@ function App() {
                 // "Help",
 
                 // "Scurry",
-                
+
                 // "Razor Wind",
                 // "Breath of Life",
                 // "Rebuke",
@@ -29,7 +50,7 @@ function App() {
         },
         "Nim Tealeaf": {
             cards: [
-                "Elusive",
+                // "Elusive",
             ],
         },
         "Isla Ironnee": {
@@ -200,55 +221,246 @@ function App() {
         // "Lucky",
         // ],
         // },
+        "Charlie": {
+            cards: [
+                // // LEVEL 1
+                // "Deposit Paid", // Quirk
+
+                // // Equipment
+                // "Adventurer’s Garb",
+                // "Sickle",
+                // "Trowel",
+
+                // "Shadow Blast",
+                // "Summon Shadows",
+
+                // // LEVEL 2
+                // "Pilfered Power",
+
+                // // necro cantrips + 1s
+                // "Entice",
+                // "Withering Touch",
+                // "Shadow Trap",
+
+                // // LEVEL 3
+                // "Master of Nightfrost",
+                // "Draconic Crimson Rite",
+                // "Consecrated Soul",
+                // "Holy Blast",
+                // "Conscription",
+            ],
+        },
+        "Bailey": {
+            cards: [
+                // LEVEL 1
+                // "Feather Fall", // Academy Dropout Background
+                // "Selfless", // Quirk
+
+                // // Equipment
+                // "Adventurer’s Garb",
+                // "Instrument",
+                // "Dagger",
+                // "Mirror",
+
+                // // wind + radiant cantrips
+                // "Rebuke",
+                // "True Strike",
+                // "Razor Wind",
+                // "Breath of Life",
+
+                // "Vicious Mockery",
+                // "Songweaver\'s Inspiration",
+
+                // // LEVEL 2
+                // "Jack of All Trades",
+                // "Song of Rest",
+
+                // // wind + radiant 1s
+                // "Blustery Gale",
+                // "Heal",
+
+                // // LEVEL 3
+                // "Inspiring Presence",
+                // "Opportunistic Snark",
+            ],
+        },
+        "Soph": {
+            cards: [
+                // // LEVEL 1
+                // "Strength of Stone",
+                // "Taste for the Finer Things",
+
+                // // Equipment
+                // "Battleaxe",
+
+                // "Rage",
+                // "That All You Got!?",
+
+                // // LEVEL 2
+                // "Intensifying Fury",
+                // "One With the Ancients",
+
+                // // LEVEL 3
+                // "Charge",
+                // "Mountainous Tenacity",
+                // "Blood Frenzy",
+            ],
+        },
+        "Timmosa": {
+            cards: [
+                // // LEVEL 1
+                // "(Secretly) Undead",
+                // "What? I’ve Been Around",
+                // "Lucky Fool",
+
+                // // Equipment
+                // "“Soil” Shovel",
+                // "Rusty Mail",
+                // "Wooden Buckler",
+                // "Manacles",
+
+                // "Radiant Judgment",
+                // "Lay on Hands",
+
+                // // LEVEL 2
+                // "Zealot",
+                // "Paragon of Virtue",
+
+                // // radiant cantrips + 1s
+                // "Rebuke",
+                // "True Strike",
+                // "Heal",
+
+                // // LEVEL 3
+                // "Aura of Refuge",
+                // "Aura of Zeal",
+            ],
+        },
+        "Ryan": {
+            cards: [
+                // // LEVEL 1
+                // "Wild One",
+                // "Bunny Legs",
+
+                // // Equipment
+                // "Cheap Hides",
+                // "Staff",
+                // "Strange Plant",
+
+                // "Beastshift",
+
+                // // lightning + wind cantrips
+                // "Zap",
+                // "Overload",
+                // "Razor Wind",
+                // "Breath of Life",
+
+                // // LEVEL 2
+                // "Fearsome Beast",
+                // "Blustery Gale",
+
+                // // lightning + wind 1s
+                // "Arc Lightning",
+
+                // // LEVEL 3
+                // "Swiftshift",
+                // "Creature of the Fey",
+            ],
+        },
+        "Angus": {
+            cards: [
+                // // LEVEL 1
+                // "(Former) Con Artist"
+
+                // // Equipment
+                // "Adventurer’s Garb",
+                // "Staff",
+                // "Soap",
+
+                // // fire + ice + lightning cantrips
+                // "Flame Dart",
+                // "Heart\'s Fire",
+                // "Ice Lance",
+                // "Snowblind",
+                // "Zap",
+                // "Overload",
+
+                // // LEVEL 2
+                // "Talented Researcher",
+
+                // // fire + ice + lightning 1s
+                // "Ignite",
+                // "Frost Shield",
+                // "Arc Lightning",
+
+                // // LEVEL 3
+                // "Force of Will",
+                // "Force of Chaos",
+            ],
+        },
+        "Jack": {
+            cards: [
+                // Ancestries
+                // "Optimistic",
+                // "Elusive",
+                // "Scurry",
+
+                // Conditions
+                "Blinded",
+                "Bloodied",
+                "Charmed",
+                "Dazed",
+                "Dying",
+                "Frightened",
+                "Grappled/Restrained",
+                "Hampered",
+                "Incapacitated",
+                "Invisible",
+                "Petrified",
+                "Poisoned",
+                "Prone",
+                "Riding",
+                "Slowed",
+                "Taunted",
+                "Wounded",
+
+                // Monsters
+            ],
+        },
     };
 
+    const cards = Object.values(characters)
+        .flatMap(character => character.cards);
+
+    // const decks = Array.from({ length: 1 }, (_, i) => [
+    //     `Dummy ${i + 1}`,
+    //     { cards: Array(10).fill('Dummy') },
+    // ] as const);
+
+    const pages = Array.from(
+        { length: Math.ceil(cards.length / 9) },
+        (_, pageIndex) => ({
+            pageIndex,
+            cards: cards.slice(pageIndex * 9, (pageIndex + 1) * 9),
+        })
+    );
+
     return (
-        <div className='main'>
-            {
-                Object.entries(characters).map(([name, character]) => {
-                    console.log(name, character);
-                    return (
-                        <div>
-                            <div className="break-page" />
-                            {/* <h2>{name}</h2> */}
-
-                            {/* <div className="characterSheet">
-                            <div className="section classBlock">
-                                <h3>{character.class.name}</h3>
-                                <p>Domain: Life<br/>Spellcasting, Channel Divinity...</p>
-                                <FancyHR />
-                            </div>
-                            <div className="section raceBlock">
-                                <h3>{character.race.name}</h3>
-                                <p>Darkvision, Dwarven Resilience...</p>
-                                <FancyHR />
-                            </div>
-                            <div className="section backgroundBlock">
-                                <h3>{character.background.name}</h3>
-                                <p>Military Rank, Weapon Proficiency...</p>
-                                <FancyHR />
-                            </div>
-                        </div> */}
-
-                            <div className='deck' key={name}>
-                                {
-                                    character['cards'].map(
-                                        name => CardFactory(abilities[name], {
-                                            backgroundColour: '#ffffff',
-                                            keywordColour: '#9b2818',
-                                            blendColour: '#c4c4c4',
-                                            borderColour: '#f6f6f6',
-                                        }),
-                                    )
-                                }
-                            </div>
-
-                        </div>
-                    );
-                })
-            }
-
-
+        <div className="main">
+            {pages.map(({ pageIndex, cards }) => (
+                <div className="print-page" key={pageIndex}>
+                    <div className="deck">
+                        {cards.map(cardName =>
+                            CardFactory(abilities[cardName], {
+                                backgroundColour: '#ffffff',
+                                keywordColour: '#9b2818',
+                                blendColour: '#c4c4c4',
+                                borderColour: '#f6f6f6',
+                            })
+                        )}
+                    </div>
+                </div>
+            ))}
         </div>
     );
 }

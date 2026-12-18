@@ -14,7 +14,7 @@ const ability: AbilityNimble = {
         // flavour: '',
         body:[
             'At 0 HP.',
-            'Taking damage while dying causes 2 Wounds, a crit causes 3 instead.',
+            'Taking damage whilst dying causes **2 Wounds** -- a **crit** causes **3**, instead!',
         ],
     },
     // meta: {

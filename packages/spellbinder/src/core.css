@@ -4,6 +4,9 @@
     --standard-colour: #5e3535;
     --passive-colour: #9b281858;
     --item-colour: #2a7b2a;
+    --monster-colour: #000000;
+    --condition-colour: #000000;
+    /* 6d189b */
 }
 
 .main {
