@@ -11,7 +11,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Ice Lance',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

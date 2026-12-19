@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../types";
 
 const opportunityAttack: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'standard',
     name: 'Opportunity Attack',
     castingTime: {

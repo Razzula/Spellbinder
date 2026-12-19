@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../types";
 
 const ringOfHealing: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'item',
     name: 'Ring of Healing',
     castingTime: {

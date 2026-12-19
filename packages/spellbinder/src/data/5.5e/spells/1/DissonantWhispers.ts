@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../types";
 
 const dissonantWhispers: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'spell',
     name: 'Dissonant Whispers',
     castingTime: {

@@ -5,7 +5,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Conscription',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

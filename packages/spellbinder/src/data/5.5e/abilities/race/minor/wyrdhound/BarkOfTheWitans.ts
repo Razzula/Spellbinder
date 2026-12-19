@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../../types";
 
 const barkOfTheWitans: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Bark of the Witans',
     castingTime: {

@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../../types";
 
 const howlOfTheBarrow: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Howl of the Barrow',
     castingTime: {

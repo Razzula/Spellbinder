@@ -5,7 +5,7 @@ const ability: AbilityNimble = {
 
     type: 'ability',
     name: 'Songweaver\'s Inspiration',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Free Reaction',
     },  

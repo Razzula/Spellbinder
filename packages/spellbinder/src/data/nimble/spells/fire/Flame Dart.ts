@@ -10,7 +10,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Flame Dart',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

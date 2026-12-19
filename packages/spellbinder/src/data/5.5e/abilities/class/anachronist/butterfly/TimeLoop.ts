@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../../types";
 
 const timeLoop: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Time Loop',
     castingTime: {

@@ -5,7 +5,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Razor Wind',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

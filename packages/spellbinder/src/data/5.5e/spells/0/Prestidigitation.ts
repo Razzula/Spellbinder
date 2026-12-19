@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../types";
 
 const prestidigitation: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'spell',
     name: 'Prestidigitation',
     castingTime: {

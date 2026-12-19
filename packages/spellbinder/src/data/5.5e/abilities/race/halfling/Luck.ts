@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../types";
 
 const luck: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Luck',
     castingTime: {

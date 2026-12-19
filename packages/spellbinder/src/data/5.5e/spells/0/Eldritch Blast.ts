@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../types";
 
 const eldritchBlast: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'spell',
     name: 'Eldritch Blast',
     castingTime: {

@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../types";
 
 const unseenServant: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'spell',
     name: 'Unseen Servant',
     castingTime: {

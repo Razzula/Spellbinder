@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../types";
 
 const flurryOfBlowsHeightened: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Heightened Flurry of Blows',
     castingTime: {

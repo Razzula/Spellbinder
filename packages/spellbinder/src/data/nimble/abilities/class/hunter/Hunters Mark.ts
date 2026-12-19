@@ -5,7 +5,7 @@ const ability: AbilityNimble = {
 
     type: 'ability',
     name: 'Hunter\'s mark',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

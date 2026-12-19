@@ -14,7 +14,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Shadow Trap',
-    level: 1,
+    level: "1",
     castingTime: {
         type: 'Action2',
     },  

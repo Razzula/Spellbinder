@@ -11,7 +11,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Heart\'s Fire',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

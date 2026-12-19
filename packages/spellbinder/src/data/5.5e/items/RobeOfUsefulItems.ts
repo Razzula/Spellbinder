@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../types";
 
 const robeOfUsefulItems: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'item',
     name: 'Robe of Useful Items',
     castingTime: {

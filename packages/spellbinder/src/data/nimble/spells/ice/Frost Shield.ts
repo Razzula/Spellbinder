@@ -12,7 +12,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Frost Shield',
-    level: 1,
+    level: "1",
     castingTime: {
         type: 'Reaction',
     },  

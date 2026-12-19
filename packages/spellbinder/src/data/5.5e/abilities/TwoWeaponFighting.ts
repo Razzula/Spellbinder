@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../types";
 
 const twoWeaponFighting: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'standard',
     name: 'Two-Weapon Fighting',
     castingTime: {

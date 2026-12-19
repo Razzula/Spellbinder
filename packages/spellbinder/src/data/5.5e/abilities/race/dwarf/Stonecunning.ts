@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../types";
 
 const stonecunning: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Stonecunning',
     castingTime: {

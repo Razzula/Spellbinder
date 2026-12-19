@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../../types";
 
 const bruisedForOthers: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Bruised for Others',
     castingTime: {

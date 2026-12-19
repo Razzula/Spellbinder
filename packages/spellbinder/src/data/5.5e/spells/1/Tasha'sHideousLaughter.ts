@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../types";
 
 const tashasHideousLaughter: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'spell',
     name: 'Tasha\'s Hideous Laughter',
     castingTime: {

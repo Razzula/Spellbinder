@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../types";
 
 const animalFriendship: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'spell',
     name: 'Animal Friendship',
     castingTime: {

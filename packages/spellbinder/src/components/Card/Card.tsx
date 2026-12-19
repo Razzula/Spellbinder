@@ -22,7 +22,7 @@ export type CardStyle = {
 };
 
 export function CardFactory(abilities: Ability[], style?: CardStyle): JSX.Element {
-    const system = abilities[0].system ?? 'dnd5e';
+    const system = abilities[0].system ?? 'err';
 
     return (
         <Card
@@ -46,7 +46,7 @@ export function Card({ system, abilities, style }: PhysicalCardProps) {
 
     return (
         <Card5e
-            system='dnd5e'
+            system='dnd5.5e'
             style={style}
             ability={abilities[0] as Ability5e}
         />

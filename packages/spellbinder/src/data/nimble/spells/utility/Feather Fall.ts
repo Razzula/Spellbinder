@@ -12,7 +12,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Feather Fall',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Reaction',
     },  

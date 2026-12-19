@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../../types";
 
 const coinToss: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Schrödinger\'s Coin Toss',
     castingTime: {

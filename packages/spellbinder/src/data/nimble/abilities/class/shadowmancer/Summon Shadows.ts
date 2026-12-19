@@ -5,7 +5,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Summon Shadows',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../types";
 
 const empoweredStrikes: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Empowered Strikes',
     castingTime: {

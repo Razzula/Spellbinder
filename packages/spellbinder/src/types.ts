@@ -4,7 +4,7 @@ export type Ability =
     | Ability5e
     | AbilityNimble;
 
-export type CardSystem = 'dnd5e' | 'nimble';
+export type CardSystem = 'dnd5.5e' | 'nimble';
 type AbilityCore = {
     system: CardSystem,
     halvable?: boolean,

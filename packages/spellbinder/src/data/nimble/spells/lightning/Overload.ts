@@ -13,7 +13,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Overload',
-    level: 0,
+    level: "0",
     castingTime: {
         type: 'Action',
     },  

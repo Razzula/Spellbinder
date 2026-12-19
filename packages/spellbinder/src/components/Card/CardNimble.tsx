@@ -239,7 +239,7 @@ function NimbleCardContent({ ability }: { ability: AbilityNimble }) {
                                         ['armour', 'Armour', 'intrinsical/damage/resistance'],
                                         ['speed', 'Speed', 'intrinsical/damage/lightning'],
                                         ['save', 'Save', 'razzula/dice/emphasis'],
-                                    ] as const).map(([key, label, icon]) => (
+                                    ] as const).map(([key, _label, icon]) => (
                                         meta[key] && (
                                             <div key={key} className='nimbleStat'>
                                                 <Icon name={icon} className='nimbleStatIcon' />

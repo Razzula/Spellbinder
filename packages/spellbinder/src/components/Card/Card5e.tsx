@@ -7,6 +7,8 @@ import ScaledBody from '../ScaledBody';
 import Icon from '../../assets/icons/icons';
 import './Card.css';
 
+import { Ability5e } from '../../types';
+
 export function Card5e({
     ability,
     style = {
@@ -15,7 +17,7 @@ export function Card5e({
         blendColour: '#d2ba88',
         borderColour: '#a5792a',
     },
-}: CardProps) {
+}: CardProps & { ability: Ability5e }) {
 
     const {
         type,

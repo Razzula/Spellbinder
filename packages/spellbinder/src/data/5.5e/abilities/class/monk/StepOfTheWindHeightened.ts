@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../../types";
 
 const stepOfTheWindHeightened: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Heightened Step of the Wind',
     castingTime: {

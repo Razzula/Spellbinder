@@ -1,6 +1,8 @@
 import { Ability5e } from "../../../../types";
 
 const slow: Ability5e = {
+    system: 'dnd5.5e',
+
     type: 'ability',
     name: 'Slow (Longbow)',
     castingTime: {
