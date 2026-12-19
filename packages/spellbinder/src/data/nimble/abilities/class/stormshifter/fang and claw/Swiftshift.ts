@@ -10,19 +10,20 @@ const ability: AbilityNimble = {
     type: 'ability',
     name: 'Swiftshift',
     castingTime: {
-        type: 'Response',
+        type: 'Free Reaction',
     },
-    school: 'Stormshifter #Circle of Fang & Claw',
+    school: 'Stormshifter #Circle of Fang & Claw 3',
     description: {
         // flavour: 'You take the shape of a beast, shedding your mortal form.',
         body: [
-            'When you roll Initiative, you may Beastshift or move for free.',
-            'While transformed, you may shift between different Direbeast forms for free (and as a reaction by spending 1 manna).',
-            'However, Beastshifting for free does not grant any temp HP.',
+            'When you roll **Initiative**, you may **Beastshift or move** for free.',
+            'While transformed, you may shift **between** different Direbeast forms for free (and as a reaction by spending 1 manna).',
+            'However, Beastshifting for free does **not** grant any temp HP.',
         ],
     },
-    // meta: {
-    // },
+    meta: {
+        effect: 'Beastshift',
+    },
     higherLevel: '',
     source: 'Heroes p.65',
 };

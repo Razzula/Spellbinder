@@ -20,7 +20,7 @@ const ability: AbilityNimble = {
     meta: {
         target: '1',
         range: '12',
-        damage: { type: 'slashing', amount: '1d4^' },
+        damage: { type: 'Slashing', amount: '1d4^' },
     },
     higherLevel: '+2 damage every 5 levels.',
     source: 'Core Rules p.49',

@@ -48,6 +48,7 @@ export type Ability5e = AbilityCore & {
 export type AbilityNimble = AbilityCore & {
     type: 'standard' | 'ability' | 'spell' | 'item' | 'passive' | 'monster' | 'condition';
     name: string;
+    subname?: string;
     castingTime?: {
         type: 'Action' | 'Action2' | 'Action3' | 'Reaction' | 'Free Action' | 'Free Reaction' | 'Rider Effect' | 'Response' | 'Passive';
         time?: string;
@@ -77,10 +78,17 @@ export type AbilityNimble = AbilityCore & {
         value?: string;
         properties?: string[];
 
-        area?: string;
+        // MONSTER STAT BLOCKS
+        hp?: string;
+        armour?: string;
+        speed?: string;
         save?: string;
+        bloodied?: string;
+        laststand?: string;
+
+        area?: string;
     };
-    level?: number;
+    level?: string;
     higherLevel?: string;
     source: string;
 };

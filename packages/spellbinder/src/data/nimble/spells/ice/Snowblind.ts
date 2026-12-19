@@ -1,7 +1,7 @@
 import { AbilityNimble } from "../../../../types";
 
 /* Snowblind Cantrip, 1 Action, Single Target
-Reach: 1. Damage: 1d6. On hit: Blinded until the
+Reach: 1. Damage: 1d6. On a hit: Blinded until the
 end of their next turn.
 High Levels: +3 damage every 5 levels.
 */
@@ -20,13 +20,14 @@ const ability: AbilityNimble = {
         flavour: '',
         body:[
             '1d6^',
-            'On hit: Blinded until the end of their turn.',
+            'On a hit: Blinded until the end of their turn.',
         ],
     },
     meta: {
         target: '1',
         reach: '1',
         damage: { type: 'Cold', amount: '1d6^' },
+        effect: 'Blinded',
     },
     higherLevel: [
         '+3 damage every 5 levels.',

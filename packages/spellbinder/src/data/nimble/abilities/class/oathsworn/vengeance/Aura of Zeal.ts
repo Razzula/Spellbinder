@@ -17,12 +17,13 @@ const ability: AbilityNimble = {
     description: {
         // flavour: '**',
         body:[
-            'Whenever you roll Judgment Dice, roll 1 more.',
-            'Gain an aura with a Reach of 4; your Radiant Judgment also triggers if an ally within your aura is attacked while you have no Judgment Dice.',
+            'Whenever you roll **Judgment Dice**, roll **1** more.',
+            'Gain an **aura** with a Reach of 4; your **Radiant Judgment** also triggers if an ally within your aura is attacked while you have no Judgment Dice.',
         ],
     },
     meta: {
         reach: '4',
+        effect: 'Radiant Judgment',
     },
     higherLevel: '',
     source: 'Heroes p.41',

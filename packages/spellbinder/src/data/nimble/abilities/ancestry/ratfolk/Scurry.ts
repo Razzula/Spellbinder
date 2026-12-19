@@ -12,7 +12,7 @@ const ability: AbilityNimble = {
     description: {
         flavour: '*Ratfolk are survivors, thriving in the shadows of society where others fear to tread.*',
         body:[
-            'Gain +2 Armour if  you moved on your last turn.',
+            'Gain +2 armour if  you moved on your last turn.',
         ],
     },
     // meta: {

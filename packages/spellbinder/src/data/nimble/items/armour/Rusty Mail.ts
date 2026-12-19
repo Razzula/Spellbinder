@@ -8,17 +8,18 @@ const ability: AbilityNimble = {
 
     type: 'item',
     name: 'Rusty Mail',
-    school: 'Mail Armour',
+    school: 'Mail #Armour',
     description: {
         // flavour: '',
         body:[
-            '+ 6+DEX (max 2) Armour.',
+            'Armour += 6+DEX^.',
         ],
     },
     meta: {
         value: '15 gp',
+        effect: 'Armour',
     },
-    higherLevel: '',
+    higherLevel: 'Maximum usable DEX of 2.',
     source: 'Core Rules p.33',
 };
 

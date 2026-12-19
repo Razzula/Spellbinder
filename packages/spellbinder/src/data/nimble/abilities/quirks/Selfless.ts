@@ -12,13 +12,13 @@ const ability: AbilityNimble = {
     description: {
         flavour: 'Wether from a sense of duty or a lack of self-worth: you instinctively put others before yourself.',
         body:[
-            'You can use **Help** as a Free Reaction^.',
-            'However, you cannot willingly^^ target yourself with beneficial abilities.',
+            'You can use **Help** as a free reaction^.',
+            'However, you cannot willingly^^ target yourself with beneficial abilities or spells.',
         ],
     },
     // meta: {
     // },
-    higherLevel: 'The Help Reaction normally costs an Action Point. ^^ This does not include circumstances where you are the only valid target of an ability.',
+    higherLevel: 'The Help reaction normally costs an Action Point. ^^ Excluding circumstances where you are the only valid target of an ability.',
     source: 'Homebrew',
 };
 

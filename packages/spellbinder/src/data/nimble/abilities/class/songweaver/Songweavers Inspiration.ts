@@ -9,7 +9,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Free Reaction',
     },  
-    school: 'Songweaver',
+    school: 'Songweaver 1',
     description: {
         flavour: '',
         body:[

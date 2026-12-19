@@ -24,7 +24,7 @@ const ability: AbilityNimble = {
         properties: ['Two-Handed', 'One-Handed^'],
         value: '0 gp...',
     },
-    higherLevel: 'Requires 2 STR to use one-handed.',
+    higherLevel: 'Can be held in a single hand, but must be wielded in 2 hands to attack unless you have at least 2 STR, in which case it can be wielded with 1 hand.',
     source: 'Homebrew',
 };
 

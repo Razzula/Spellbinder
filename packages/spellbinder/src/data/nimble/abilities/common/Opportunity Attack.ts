@@ -16,8 +16,10 @@ const ability: AbilityNimble = {
         ],
     },
     meta: {
+        // target: '1',
         cooldown: '1/round',
         effect: 'Attack',
+        reach: 'Melee',
     },
     higherLevel: 'Monsters do *not* make opportunity attacks, only heroes can.',
     source: 'Core Rules p.14',

@@ -1,7 +1,7 @@
 import { AbilityNimble } from "../../../../types";
 
 /* Entice Cantrip, 1 Action, Single Target
-Range: 8. Damage: 1d4 (ignoring armor). On hit:
+Range: 8. Damage: 1d4 (ignoring armor). On a hit:
 target moves 2 spaces closer to you. High Levels:
 Increment the die size 1 step every 5 levels (d6 »
 d8 » d10 » d12).
@@ -28,6 +28,7 @@ const ability: AbilityNimble = {
         target: '1',
         range: '8^',
         damage: { type: 'Necrotic, ignoring armour', amount: '1d4^' },
+        effect: 'movement',
     },
     higherLevel: 'Increment the die size 1 step every 5 levels (d6 » d8 » d10 » d12).',
     source: 'Core Rules p.51',

@@ -8,7 +8,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Rider Effect',
     },  
-    school: 'Songweaver Herald of Courage',
+    school: 'Songweaver Herald of Courage 3',
     description: {
         flavour: '',
         body:[

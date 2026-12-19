@@ -8,15 +8,15 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Response',
     },
-    school: 'Berserker',
+    school: 'Berserker 1',
     description: {
         flavour: '',
         body:[
-            'When you are attacked, you may expend 1 or more Fury Dice to reduce the damage taken by STR+DEX for each die spent',
+            'When you are attacked, you may expend 1 or more Fury Dice to reduce the damage taken by STR+DEX for each die spent.',
         ],
     },
     meta: {
-        resource: '≥1 Fury Die',
+        resource: '≥1 Fury Dice',
         effect: 'damage reduction',
         damage: {
             amount: 'STR + DEX',

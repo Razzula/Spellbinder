@@ -29,7 +29,7 @@ function App() {
     const characters = {
         "Andreas": {
             cards: [
-                "Attack",
+                // "Attack",
                 // "Cast Spell",
                 // "Move",
                 // "Assess",
@@ -224,207 +224,247 @@ function App() {
         "Charlie": {
             cards: [
                 // // LEVEL 1
-                // "Deposit Paid", // Quirk
+                // # "Deposit Paid", // Quirk
 
                 // // Equipment
-                // "Adventurer’s Garb",
-                // "Sickle",
+                // # "Adventurer’s Garb",
+                // # "Sickle",
                 // "Trowel",
 
-                // "Shadow Blast",
-                // "Summon Shadows",
+                // # "Shadow Blast",
+                // # "Summon Shadows",
 
                 // // LEVEL 2
-                // "Pilfered Power",
+                // # "Pilfered Power",
 
                 // // necro cantrips + 1s
-                // "Entice",
-                // "Withering Touch",
-                // "Shadow Trap",
+                // # "Entice",
+                // # "Withering Touch",
+                // # "Shadow Trap",
 
                 // // LEVEL 3
-                // "Master of Nightfrost",
-                // "Draconic Crimson Rite",
-                // "Consecrated Soul",
-                // "Holy Blast",
-                // "Conscription",
+                // # "Master of Nightfrost",
+                // # "Draconic Crimson Rite",
+                // # "Consecrated Soul",
+                // # "Holy Blast",
+                // # "Conscription",
             ],
         },
         "Bailey": {
             cards: [
                 // LEVEL 1
-                // "Feather Fall", // Academy Dropout Background
-                // "Selfless", // Quirk
+                // # "Feather Fall", // Academy Dropout Background
+                // # "Selfless", // Quirk
 
                 // // Equipment
-                // "Adventurer’s Garb",
+                // # "Adventurer’s Garb",
                 // "Instrument",
-                // "Dagger",
+                // # "Dagger",
                 // "Mirror",
 
                 // // wind + radiant cantrips
-                // "Rebuke",
-                // "True Strike",
-                // "Razor Wind",
-                // "Breath of Life",
+                // # "Rebuke",
+                // # "True Strike",
+                // # "Razor Wind",
+                // # "Breath of Life",
 
-                // "Vicious Mockery",
-                // "Songweaver\'s Inspiration",
+                // # "Vicious Mockery",
+                // # "Songweaver\'s Inspiration",
 
                 // // LEVEL 2
-                // "Jack of All Trades",
-                // "Song of Rest",
+                // # "Jack of All Trades",
+                // # "Song of Rest",
 
                 // // wind + radiant 1s
-                // "Blustery Gale",
-                // "Heal",
+                // # "Blustery Gale",
+                // # "Heal",
 
                 // // LEVEL 3
-                // "Inspiring Presence",
-                // "Opportunistic Snark",
+                // # "Inspiring Presence",
+                // # "Opportunistic Snark",
             ],
         },
         "Soph": {
             cards: [
                 // // LEVEL 1
-                // "Strength of Stone",
-                // "Taste for the Finer Things",
+                // # "Strength of Stone",
+                // # "Taste for the Finer Things",
 
                 // // Equipment
-                // "Battleaxe",
+                // # "Battleaxe",
 
-                // "Rage",
-                // "That All You Got!?",
+                // # "Rage",
+                // # "That All You Got!?",
 
                 // // LEVEL 2
-                // "Intensifying Fury",
-                // "One With the Ancients",
+                // # "Intensifying Fury",
+                // # "One With the Ancients",
 
                 // // LEVEL 3
-                // "Charge",
-                // "Mountainous Tenacity",
-                // "Blood Frenzy",
+                // # "Charge",
+                // # "Mountainous Tenacity",
+                // # "Blood Frenzy",
             ],
         },
         "Timmosa": {
             cards: [
                 // // LEVEL 1
-                // "(Secretly) Undead",
-                // "What? I’ve Been Around",
-                // "Lucky Fool",
+                // # "(Secretly) Undead",
+                // # "What? I’ve Been Around",
+                // # "Lucky Fool",
 
                 // // Equipment
-                // "“Soil” Shovel",
-                // "Rusty Mail",
-                // "Wooden Buckler",
+                // # "“Soil” Shovel",
+                // # "Rusty Mail",
+                // # "Wooden Buckler",
                 // "Manacles",
 
-                // "Radiant Judgment",
-                // "Lay on Hands",
+                // # "Radiant Judgment",
+                // # "Lay on Hands",
 
                 // // LEVEL 2
-                // "Zealot",
-                // "Paragon of Virtue",
+                // # "Zealot",
+                // # "Paragon of Virtue",
 
                 // // radiant cantrips + 1s
-                // "Rebuke",
-                // "True Strike",
-                // "Heal",
+                // # "Rebuke",
+                // # "True Strike",
+                // # "Heal",
 
                 // // LEVEL 3
-                // "Aura of Refuge",
-                // "Aura of Zeal",
+                // # "Aura of Refuge",
+                // # "Aura of Zeal",
             ],
         },
         "Ryan": {
             cards: [
                 // // LEVEL 1
-                // "Wild One",
-                // "Bunny Legs",
+                // # "Wild One",
+                // # "Bunny Legs",
 
                 // // Equipment
-                // "Cheap Hides",
-                // "Staff",
+                // # "Cheap Hides",
+                // # "Staff",
                 // "Strange Plant",
 
-                // "Beastshift",
+                // # "Beastshift",
 
                 // // lightning + wind cantrips
-                // "Zap",
-                // "Overload",
-                // "Razor Wind",
-                // "Breath of Life",
+                // # "Zap",
+                // # "Overload",
+                // # "Razor Wind",
+                // # "Breath of Life",
 
                 // // LEVEL 2
-                // "Fearsome Beast",
-                // "Blustery Gale",
-
+                // # "Fearsome Beast",
+                
                 // // lightning + wind 1s
-                // "Arc Lightning",
+                // # "Arc Lightning",
+                // # "Blustery Gale",
 
                 // // LEVEL 3
-                // "Swiftshift",
-                // "Creature of the Fey",
+                // # "Swiftshift",
+                // # "Creature of the Fey",
             ],
         },
         "Angus": {
             cards: [
                 // // LEVEL 1
-                // "(Former) Con Artist"
+                // # "(Former) Con Artist",
 
                 // // Equipment
-                // "Adventurer’s Garb",
-                // "Staff",
+                // # "Adventurer’s Garb",
+                // # "Staff",
                 // "Soap",
 
                 // // fire + ice + lightning cantrips
-                // "Flame Dart",
-                // "Heart\'s Fire",
-                // "Ice Lance",
-                // "Snowblind",
-                // "Zap",
-                // "Overload",
+                // # "Flame Dart",
+                // # "Heart\'s Fire",
+                // # "Ice Lance",
+                // # "Snowblind",
+                // # "Zap",
+                // # "Overload",
 
                 // // LEVEL 2
-                // "Talented Researcher",
+                // # "Talented Researcher",
 
                 // // fire + ice + lightning 1s
-                // "Ignite",
-                // "Frost Shield",
-                // "Arc Lightning",
+                // # "Ignite",
+                // # "Frost Shield",
+                // # "Arc Lightning",
 
                 // // LEVEL 3
-                // "Force of Will",
-                // "Force of Chaos",
+                // # "Force of Will",
+                // # "Force of Chaos",
             ],
         },
         "Jack": {
             cards: [
-                // Ancestries
+                // "Attack",
+                // "Cast Spell",
+                // "Move",
+                // "Assess",
+                // "Defend",
+                // # "Deflect!",
+                // "Interpose",
+                // "Opportunity Attack",
+                // "Help",
+
+                // ANCESTRIES
                 // "Optimistic",
                 // "Elusive",
                 // "Scurry",
 
-                // Conditions
-                "Blinded",
-                "Bloodied",
-                "Charmed",
-                "Dazed",
-                "Dying",
-                "Frightened",
-                "Grappled/Restrained",
-                "Hampered",
-                "Incapacitated",
-                "Invisible",
-                "Petrified",
-                "Poisoned",
-                "Prone",
-                "Riding",
-                "Slowed",
-                "Taunted",
-                "Wounded",
+                // CONDITIONS
+                // # "Blinded",
+                // # "Bloodied",
+                // # "Charmed",
+                // # "Dazed",
+                // # "Dying",
+                // # "Frightened",
+                // # "Grappled/Restrained",
+                // # "Hampered",
+                // # "Incapacitated",
+                // # "Invisible",
+                // # "Petrified",
+                // # "Poisoned",
+                // # "Prone",
+                // # "Riding",
+                // # "Slowed",
+                // # "Taunted",
+                // # "Wounded",
 
-                // Monsters
+                // MONSTERS
+                // # "Skeleton",
+                // # "Zombie",
+
+                // Goblins & Giants
+                // # "Goblin Minion",
+                // # "Goblin",
+                // # "Goblin Ratrider",
+                // # "Goblin Taskmaster",
+                // # "Troll",
+
+                // Forest Denizens
+                // # "Seedling",
+                // # "Acidpod",
+                // # "Tangler",
+                // # "Treant",
+
+                // Act 1 boss (other in Act 2/3)
+                // # "Grimbeak",
+                // # "Hill Giant",
+
+                // More irradiated
+                // # "Ghoul",
+                // # "Specter",
+
+                // Humans
+                // # "Bandit Minion",
+                // # "Bandit",
+                "Bandit Bruiser",
+                "Bandit Captain",
+                "Bandit Mage",
             ],
         },
     };

@@ -8,15 +8,16 @@ const ability: AbilityNimble = {
 
     type: 'item',
     name: 'Cheap Hides',
-    school: 'Leather Armour',
+    school: 'Leather #Armour',
     description: {
         // flavour: '',
         body:[
-            '+ 3+DEX Armour.',
+            'Armour += 3+DEX.',
         ],
     },
     meta: {
         value: '5 gp',
+        effect: 'Armour',
     },
     higherLevel: '',
     source: 'Core Rules p.33',

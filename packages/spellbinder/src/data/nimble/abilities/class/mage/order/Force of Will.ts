@@ -14,7 +14,7 @@ const ability: AbilityNimble = {
         body:[
             'On your turn, you may **Demand Control**, choosing 1 option from the *Control Table* which you haven\'t chosen yet (reseting when you roll Initiative, or when you have chosen all options once).',
             '**I INSIST.** Cast a cantrip for free, ignoring all disadvantage. It cannot miss.',
-            '**ELEMENTAL AFFLICTION.**  A creature of your choice within 12 spaces gains the Charged, Smoldering, or Slowed condition',
+            '**ELEMENTAL AFFLICTION.**  A creature of your choice within 12 spaces gains the Charged, Smouldering, or Slowed condition',
             '**NO.** Choose a creature; it cannot harm a creature of your choice during its next turn.', 
             '**LOSE CONTROL.** Do *ALL* of the above, but the GM makes all of the player choices.',
         ],

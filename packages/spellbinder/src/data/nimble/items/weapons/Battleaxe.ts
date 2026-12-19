@@ -20,10 +20,10 @@ const ability: AbilityNimble = {
         damage: {
             type: 'Slashing', amount: '1d10 +STR',
         },
-        properties: ['Two-Handed'],
+        properties: ['Two-Handed^'],
         value: '30 gp',
     },
-    higherLevel: '',
+    higherLevel: 'Can be held in a single hand, but must be wielded in 2 hands to attack with it.',
     source: 'Core Rules p.35',
 };
 

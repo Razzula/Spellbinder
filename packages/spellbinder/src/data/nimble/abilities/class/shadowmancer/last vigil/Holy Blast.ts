@@ -9,9 +9,9 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Action',
     },  
-    school: 'Radiant (Shadowmancer Oath of the Vigil)',
+    school: 'Radiant (Shadowmancer Oath of the Vigil 1)',
     description: {
-        flavour: '*Draw upon incomprehensible power to crush foes and bend the shadows to your will.*',
+        flavour: '*Draw upon incomprehensible power to crush foes and bend the Radiance to your #will.*',
         body:[],
     },
     meta: {

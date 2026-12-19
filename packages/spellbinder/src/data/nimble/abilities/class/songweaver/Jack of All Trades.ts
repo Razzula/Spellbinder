@@ -8,11 +8,11 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Response',
     },  
-    school: 'Songweaver',
+    school: 'Songweaver 2',
     description: {
         flavour: '',
         body:[
-            'When you Safe Rest, you may move a skill point as if you just leveled up.',
+            'When you Safe Rest, you may #move a skill point as if you just leveled up.',
         ],
     },
     source: 'Heroes p.56',

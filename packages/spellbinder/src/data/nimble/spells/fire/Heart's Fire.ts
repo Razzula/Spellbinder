@@ -28,7 +28,7 @@ const ability: AbilityNimble = {
         range: '4^',
     },
     higherLevel: [
-        '+1 range every 5 levels.',
+        '+1 Range every 5 levels.',
     ].join('\n'),
     source: 'Core Rules p.46',
 };

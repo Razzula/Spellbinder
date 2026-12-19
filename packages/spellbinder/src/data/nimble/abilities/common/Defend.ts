@@ -12,7 +12,7 @@ const ability: AbilityNimble = {
     description: {
         flavour: '',
         body:[
-            'If you recieve damage from an attack, you can reduce its damage by your Armour*.',
+            'If you recieve damage from an attack, you can reduce its damage by your armour*.',
         ],
     },
     meta: {

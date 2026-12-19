@@ -12,7 +12,7 @@ const ability: AbilityNimble = {
     description: {
         flavour: '*Whether it is the sticks or flowers in your hair, your smell, or the way you carry yourself, wild creatures are less #frightened of you and more willing to aid you.*',
         body:[
-            'While Field Resting, roll your Hit #Dice with advantage while in the wild.',
+            'While Field Resting, roll your Hit Dice with advantage while in the wild.',
         ],
     },
     // meta: {

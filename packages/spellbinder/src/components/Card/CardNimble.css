@@ -67,11 +67,11 @@
     margin-left: auto;
     min-width: 0;
     max-width: 70%;
-    white-space: nowrap;
 }
 
 .nimble .nimbleLevel {
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    white-space: nowrap;
 
     font-family: 'Inter', sans-serif;
     font-size: 8px;
@@ -101,6 +101,7 @@
 }
 
 .nimble .nimbleTitle .name {
+    display: inline;
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 25px;
     font-weight: 800;
@@ -116,21 +117,38 @@
     color: var(--accentColour);
 }
 
+.nimble .nimbleTitle > * {
+    display: inline;
+}
+
+.nimble .nimbleSubname {
+    display: inline;
+    margin: 0;
+    text-transform: uppercase;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.025em;
+    color: var(--blendColour);
+}
+
 /* TAGS */
 
 .nimble .nimbleTags {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: nowrap;
     gap: 4px;
     min-width: 0;
+    overflow: hidden;
 }
 
 .nimble .nimbleTag {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
 
     padding: 2px 6px;
     border-radius: 3px;
@@ -145,15 +163,19 @@
     letter-spacing: 0.025em;
 }
 
-.nimble .nimbleAoE {
-    background: var(--accentColour);
-    color: #ffffff;
+
+.nimble .nimbleSchool {
+    display: block;
+}
+
+.nimble .nimbleSchool > span {
+    display: inline;
 }
 
 /* SOURCE */
 
 .nimble .sourceLabel {
-    display: inline-flex;
+    /* display: inline-flex; */
     align-items: center;
     align-self: flex-start;
     flex: 0 0 auto;
@@ -198,19 +220,31 @@
     transform: rotate(45deg);
 }
 
-/* DESCRIPTION */
+
+/* CONTENT
+ *
+ * Shared container for description, details and upcast. ScaledContent sets the
+ * height of each .scaledBody; the footnote shrinks first, then the description.
+ */
 
 .nimble .nimbleContent {
     display: flex;
-    flex: 1 1 auto;
+    flex: 1 1 0%;
     flex-direction: column;
+    min-width: 0;
     min-height: 0;
 }
 
-.nimble .description {
-    flex: 1 1 auto;
-    min-height: 0;
+.nimble .scaledBody {
+    flex: 0 0 auto;
+    box-sizing: content-box;
+    min-width: 0;
     overflow: hidden;
+}
+
+/* DESCRIPTION */
+
+.nimble .nimbleDescriptionBody {
     padding: 0 3px;
 
     font-family: 'Inter', sans-serif;
@@ -218,6 +252,18 @@
     line-height: 1.4;
     text-align: left;
     color: #222222;
+}
+.nimble .description {
+    flex: 0 0 auto;
+    min-height: unset;
+    overflow: visible;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: left;
+    color: inherit;
 }
 
 .nimble .descriptionLine {
@@ -238,6 +284,7 @@
 
 .nimble .nimbleDetails {
     flex: 0 0 auto;
+    min-width: 0;
 }
 
 .nimble .metablock {
@@ -260,38 +307,63 @@
     color: #222222;
 }
 
+/* MONSTER STATS */
+
+.nimble .nimbleStats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 15px;
+
+    padding: 4px 3px;
+    margin: 1px 0;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 8px;
+    line-height: 1.4;
+    color: #222222;
+}
+
+.nimble .nimbleStat {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.nimble .nimbleStatIcon {
+    position: absolute;
+    left: -7px;
+    z-index: 0;
+
+    width: 15px;
+    height: 15px;
+
+    opacity: 0.2;
+    color: var(--accentColour);
+}
+
+.nimble .nimbleStatValue {
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+}
+
 /* HIGHER LEVELS */
 
 .nimble .nimbleUpcast {
-    flex: 0 0 auto;
-    box-sizing: border-box;
-
-    margin: auto -8px -8px;
+    margin: 0 -8px -8px;
     padding: 7px 10px 9px;
 
     background: var(--accentColour);
     color: #ffffff;
-
-    border: 0;
-    border-top: 1px solid var(--borderColour);
-}
-
-.nimble .nimbleUpcastLabel {
-    display: block;
-    margin-bottom: 2px;
-
-    font-family: 'Inter', sans-serif;
-    font-size: 7px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: 0.12em;
-    opacity: 0.8;
 }
 
 .nimble .nimbleUpcastText {
     font-family: 'Inter', sans-serif;
     font-size: 9px;
-    /* font-weight: 600; */
     line-height: 1.35;
     color: #ffffff;
 }

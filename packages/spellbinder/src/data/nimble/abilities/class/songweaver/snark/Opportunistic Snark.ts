@@ -8,7 +8,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Reaction',
     },  
-    school: 'Songweaver Herald of Snark',
+    school: 'Songweaver Herald of Snark 3',
     description: {
         flavour: '',
         body:[
@@ -18,6 +18,7 @@ const ability: AbilityNimble = {
     },
     meta: {
         range: '12',
+        effect: 'Vicious Mockery',
     },
     source: 'Heroes p.59',
 };

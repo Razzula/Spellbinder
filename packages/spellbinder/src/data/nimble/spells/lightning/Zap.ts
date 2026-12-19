@@ -27,6 +27,7 @@ const ability: AbilityNimble = {
         target: '1',
         range: '12',
         damage: { type: 'Lightning', amount: '2d8^' },
+        effect: 'Charged',
     },
     higherLevel: '+6 damage every 5 levels.',
     source: 'Core Rules p.48',

@@ -8,7 +8,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Response',
     },  
-    school: 'Songweaver',
+    school: 'Songweaver 2',
     description: {
         flavour: '',
         body:[
@@ -16,9 +16,9 @@ const ability: AbilityNimble = {
         ],
     },
     meta: {
-        cooldown: '1/day',
+        cooldown: '1/Field Rest',
         damage: {
-            type: 'healing',
+            type: 'Healing',
             amount: '+WIL',
         },
     },

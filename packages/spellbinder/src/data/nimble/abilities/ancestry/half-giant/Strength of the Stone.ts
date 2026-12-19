@@ -10,7 +10,7 @@ const ability: AbilityNimble = {
     },
     school: 'Half-Giant Ancestry',
     description: {
-        flavour: '*Towering beings whose strength is as immovable as the mountains they call home. Their sheer size and resilience make them fearsome opponents, capable of surviving even devastating blows.*',
+        flavour: '*Towering beings whose #strength is as immovable as the mountains they call home. Their sheer size and resilience make them fearsome opponents, capable of surviving even devastating blows.*',
         body:[
             '#Force an enemy to reroll a crit against you, once per encounter.',
             // '+2 Might.',
@@ -19,6 +19,7 @@ const ability: AbilityNimble = {
     },
     meta: {
         cooldown: '1/encounter',
+        effect: 'reroll',
     },
     higherLevel: '',
     source: 'Core Rules p.26',

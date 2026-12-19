@@ -5,7 +5,7 @@ import { CardProps } from './Card';
 import { parseMarkdown } from '../../utils';
 import ScaledName from '../ScaledName';
 import FancyHR from '../FancyHR';
-import ScaledBody from '../ScaledBody';
+import ScaledBody, { ScaledContent } from '../ScaledBody';
 
 import Icon from '../../assets/icons/icons';
 import './Card.css';
@@ -25,7 +25,7 @@ export function CardNimble({
 
     const {
         type,
-        name,
+        name, subname,
         level,
         castingTime,
         school,
@@ -116,13 +116,16 @@ export function CardNimble({
                 </div>
 
                 <div className='nimbleHeaderRight'>
-                    {type === 'spell' && (
+                    {(type === 'spell' || type === 'monster') && (
                         <div className='nimbleLevel level'>
-                            {level === 0
-                                ? 'CANTRIP'
-                                : level !== undefined
-                                    ? `TIER ${level}`
-                                    : '?'}
+                            {type === 'spell'
+                                ? level === '0'
+                                    ? 'CANTRIP'
+                                    : level !== undefined
+                                        ? `TIER ${level}`
+                                        : '?'
+                                : level && `LVL ${level}`
+                            }
                         </div>
                     )}
 
@@ -160,6 +163,11 @@ export function CardNimble({
                             </span>
                         ))}
                     </ScaledName>
+                    {subname && (
+                        <span className='nimbleSubname'>
+                            {' '}{subname}
+                        </span>
+                    )}
                 </div>
             </div>
 
@@ -172,9 +180,10 @@ export function CardNimble({
 
             <FancyHR />
 
-            {/* DESCRIPTION */}
-            <div className='nimbleContent'>
-                <ScaledBody>
+            {/* one scaling container */}
+            <ScaledContent className='nimbleContent'>
+                {/* DESCRIPTION */}
+                <ScaledBody className='nimbleDescriptionBody'>
                     <div className='description'>
                         {description.flavour && (
                             <div className='descriptionLine flavour nimbleFlavour'>
@@ -189,107 +198,127 @@ export function CardNimble({
                         ))}
                     </div>
                 </ScaledBody>
-            </div>
 
-            {/* DETAILS */}
-            {meta && (
-                <div className='nimbleDetails'>
-                    <FancyHR />
+                {/* DETAILS */}
+                {meta && (
+                    <div className='nimbleDetails'>
+                        <FancyHR />
 
-                    <div className='metablock'>
-                        {meta.cooldown && (
-                            <div>
-                                <strong>Cooldown:</strong> {parse(meta.cooldown)}
-                            </div>
-                        )}
+                        <div className='metablock'>
+                            {meta.cooldown && (
+                                <div>
+                                    <strong>Cooldown:</strong> {parse(meta.cooldown)}
+                                </div>
+                            )}
 
-                        {meta.target && (
-                            <div>
-                                <strong>Target:</strong> {parse(meta.target)}
-                            </div>
-                        )}
+                            {meta.target && (
+                                <div>
+                                    <strong>Target:</strong> {parse(meta.target)}
+                                </div>
+                            )}
 
-                        {meta.range && (
-                            <div>
-                                <strong>Range:</strong> {parse(meta.range)}
-                            </div>
-                        )}
+                            {meta.range && (
+                                <div>
+                                    <strong>Range:</strong> {parse(meta.range)}
+                                </div>
+                            )}
 
-                        {meta.reach && (
-                            <div>
-                                <strong>Reach:</strong> {parse(meta.reach)}
-                            </div>
-                        )}
+                            {meta.reach && (
+                                <div>
+                                    <strong>Reach:</strong> {parse(meta.reach)}
+                                </div>
+                            )}
 
-                        {meta.duration && (
-                            <div>
-                                <strong>Duration:</strong> {parse(meta.duration)}
-                            </div>
-                        )}
-                        {meta.concentration && (
-                            <div>
-                                <strong>Concentration:</strong> {parse(meta.concentration)}
-                            </div>
-                        )}
+                            {meta.concentration && (
+                                <div>
+                                    <strong>Concentration:</strong> {parse(meta.concentration)}
+                                </div>
+                            )}
 
-                        {meta.save && (
-                            <div>
-                                <strong>Save:</strong> {parse(meta.save)}
-                            </div>
-                        )}
+                            {meta.bloodied && (
+                                <div><strong>BLOODIED.</strong> {parse(meta.bloodied)}</div>
+                            )}
+                            {meta.laststand && (
+                                <div><strong>LAST STAND.</strong> {parse(meta.laststand)}</div>
+                            )}
+                            {(meta.hp || meta.armour || meta.speed || meta.save) && (
+                                <div className='nimbleStats'>
+                                    {([
+                                        ['hp', 'HP', 'intrinsical/ability/constitution'],
+                                        ['armour', 'Armour', 'intrinsical/damage/resistance'],
+                                        ['speed', 'Speed', 'intrinsical/damage/lightning'],
+                                        ['save', 'Save', 'razzula/dice/emphasis'],
+                                    ] as const).map(([key, label, icon]) => (
+                                        meta[key] && (
+                                            <div key={key} className='nimbleStat'>
+                                                <Icon name={icon} className='nimbleStatIcon' />
+                                                <span className='nimbleStatValue'>
+                                                    {parse(meta[key]!)}
+                                                </span>
+                                            </div>
+                                        )
+                                    ))}
+                                </div>
+                            )}
 
-                        {meta.effect && (
-                            <div>
-                                <strong>Effect:</strong> {parse(meta.effect)}
-                            </div>
-                        )}
+                            {meta.damage && (
+                                <div>
+                                    <strong>Damage:</strong> {parse(meta.damage.amount)}
+                                    {meta.damage.type && (
+                                        <span> ({parse(meta.damage.type)})</span>
+                                    )}
+                                </div>
+                            )}
 
-                        {meta.damage && (
-                            <div>
-                                <strong>Damage:</strong> {parse(meta.damage.amount)}
-                                {meta.damage.type && (
-                                    <span> ({parse(meta.damage.type)})</span>
-                                )}
-                            </div>
-                        )}
+                            {meta.effect && (
+                                <div>
+                                    <strong>Effect:</strong> {parse(meta.effect)}
+                                </div>
+                            )}
 
-                        {meta.resource && (
-                            <div>
-                                <strong>Cost:</strong> {parse(meta.resource)}
-                            </div>
-                        )}
+                            {meta.duration && (
+                                <div>
+                                    <strong>Duration:</strong> {parse(meta.duration)}
+                                </div>
+                            )}
 
-                        {meta.properties && (
-                            <div>
-                                <strong>Properties:</strong> {meta.properties.map((prop, i) => (
-                                    <span key={i}>
-                                        {parse(prop)}
-                                        {i < meta.properties!.length - 1 && ', '}
-                                    </span>
-                                ))}
-                            </div>
-                        )}
-                        {meta.value && (
-                            <div>
-                                <strong>Value:</strong> {parse(meta.value)}
-                            </div>
-                        )}
+                            {meta.resource && (
+                                <div>
+                                    <strong>Cost:</strong> {parse(meta.resource)}
+                                </div>
+                            )}
+
+                            {meta.properties && (
+                                <div>
+                                    <strong>Properties:</strong> {meta.properties.map((prop, i) => (
+                                        <span key={i}>
+                                            {parse(prop)}
+                                            {i < meta.properties!.length - 1 && ', '}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
+                            {meta.value && (
+                                <div>
+                                    <strong>Value:</strong> {parse(meta.value)}
+                                </div>
+                            )}
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
 
-            {/* UPCASTING */}
-            {higherLevel && (
-                <div className='nimbleUpcast'>
-                    <span className='nimbleUpcastLabel'>
-                        {/* {type === 'spell' ? 'UPCAST' : 'HIGH LEVELS'} */}
-                    </span>
-
-                    <div className='nimbleUpcastText'>
-                        * {parse(higherLevel, accentColour)}
-                    </div>
-                </div>
-            )}
+                {/* UPCASTING */}
+                {higherLevel && (
+                    <ScaledBody className='nimbleUpcast' shrinksFirst>
+                        {/* <span className='nimbleUpcastLabel'>
+                            {type === 'spell' ? 'UPCAST' : 'HIGH LEVELS'}
+                        </span> */}
+                        <div className='nimbleUpcastText'>
+                            * {parse(higherLevel, accentColour)}
+                        </div>
+                    </ScaledBody>
+                )}
+            </ScaledContent>
         </div>
     );
 }

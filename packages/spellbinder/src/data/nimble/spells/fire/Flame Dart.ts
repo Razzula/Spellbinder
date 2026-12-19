@@ -1,7 +1,7 @@
 import { AbilityNimble } from "../../../../types";
 
 /* Flame Dart Cantrip, 1 Action, Single Target
-Range: 8. Damage: 1d10. On crit: Smoldering.
+Range: 8. Damage: 1d10. On a crit: Smoldering.
 High Levels: +5 damage every 5 levels.
 */
 
@@ -19,16 +19,17 @@ const ability: AbilityNimble = {
         flavour: '',
         body:[
             '1d10^',
-            'On crit: Smoldering^^.',
+            'On a crit: Smouldering^^.',
         ],
     },
     meta: {
         target: '1',
         range: '8',
         damage: { type: 'Fire', amount: '1d10^' },
+        effect: 'Smouldering',
     },
     higherLevel: [
-        '+5 damage every 5 levels. ^^ Smoldering does nothing on its own, though some spells and abilities have additional effects against affected creatures.',
+        '+5 damage every 5 levels. ^^ Smouldering has **no effect** on its own, but some spells and abilities interact with it.',
     ].join('\n'),
     source: 'Core Rules p.46',
 };

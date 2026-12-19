@@ -19,7 +19,7 @@ const ability: AbilityNimble = {
     meta: {
         target: '1',
         range: '6^',
-        damage: { type: 'healing', amount: '1' },
+        damage: { type: 'Healing', amount: '1' },
     },
     higherLevel: '+2 Range every 5 levels.',
     source: 'Core Rules p.49',

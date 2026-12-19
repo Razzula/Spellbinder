@@ -8,16 +8,17 @@ const ability: AbilityNimble = {
 
     type: 'item',
     name: 'Wooden Buckler',
-    school: 'Shield Armour',
+    school: '#Shield #Armour',
     description: {
         // flavour: '',
         body:[
-            '+ 2 Armour.',
+            'Armour += 2.',
         ],
     },
     meta: {
         value: '5 gp',
         properties: ['One-Handed'],
+        effect: 'Armour',
     },
     higherLevel: '',
     source: 'Core Rules p.33',

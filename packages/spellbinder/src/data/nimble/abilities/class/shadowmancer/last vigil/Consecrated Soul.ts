@@ -14,8 +14,8 @@ const ability: AbilityNimble = {
         body: [
             'You forsake your Patron and surrender Shadow Blast and Summon Shadows.',
             'In their place, you gain Holy Blast and Conscription.',
-            'Your Holy Blast and conscripted minions can deal radiant or necrotic damage.',
-            'You gain Resistance to Radiant damage.',
+            'Your Holy Blast and conscripted minions can deal Radiant or Necrotic damage.',
+            'You gain resistance to Radiant damage.',
         ],
     },
     source: 'Homebrew: The Last Vigil',

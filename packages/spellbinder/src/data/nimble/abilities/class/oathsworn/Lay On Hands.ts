@@ -19,8 +19,11 @@ const ability: AbilityNimble = {
             'Touch a target and spend any amount of your remaining healing power to restore that many HP.',
         ],
     },
-    // meta: {
-    // },
+    meta: {
+        cooldown: '5×LVL / Safe Rest',
+        damage: { amount: '≤5×LVL', type: 'Healing' },
+        resource: 'Healing power',
+    },
     higherLevel: '',
     source: 'Heroes p.38',
 };

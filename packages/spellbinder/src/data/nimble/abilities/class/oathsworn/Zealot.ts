@@ -16,13 +16,14 @@ const ability: AbilityNimble = {
     description: {
         // flavour: '**',
         body:[
-            'Whenever you attack with a melee weapon, you may spend manna (up to your highest unlocked spell tier) to choose one for each manna spent:',
-            '**Condemning Strike.** +5 radiant damage.',
-            '**Blessed Aim.** Decrease your target\'s armor by 1 step for this attack.',
+            'Whenever you **attack** with a **melee weapon**, you may spend manna (up to your highest unlocked spell tier) to choose one for each manna spent:',
+            '**Condemning Strike.** +5 Radiant damage.',
+            '**Blessed Aim.** Decrease your target\'s armour by 1 step for this attack.',
         ],
     },
-    // meta: {
-    // },
+    meta: {
+        reach: 'Melee',
+    },
     higherLevel: '',
     source: 'Heroes p.38',
 };

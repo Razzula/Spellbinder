@@ -8,7 +8,7 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Response',
     },  
-    school: 'Berserker Path of the Mountainheart',
+    school: 'Berserker Path of the Mountainheart 3',
     description: {
         // flavour: '*Once a #Berserker has begun to fight, he only grows stronger, fueled by battle-lust and an unending Rage.*',
         body:[
@@ -16,8 +16,8 @@ const ability: AbilityNimble = {
         ],
     },
     meta: {
-        target: 'self',
-        effect: 'heal Wounds',
+        target: 'Self',
+        effect: 'Heal Wounds',
     },
     // higherLevel: '',
     source: 'Heroes p.11',

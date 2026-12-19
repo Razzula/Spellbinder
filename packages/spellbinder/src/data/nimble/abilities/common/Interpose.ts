@@ -17,7 +17,10 @@ const ability: AbilityNimble = {
         ],
     },
     meta: {
+        // target: '1',
+        reach: '2',
         cooldown: '1/round',
+        effect: 'move and interpose',
     },
     higherLevel: '',
     source: 'Core Rules p.14',

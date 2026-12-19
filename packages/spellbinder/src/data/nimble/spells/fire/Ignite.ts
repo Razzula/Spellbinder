@@ -18,7 +18,7 @@ const ability: AbilityNimble = {
     description: {
         flavour: '',
         body:[
-            '4d10^ to a Smoldering target, ending the condition on a hit.',
+            '4d10^ to a Smouldering target, ending the condition on a hit.',
         ],
     },
     meta: {

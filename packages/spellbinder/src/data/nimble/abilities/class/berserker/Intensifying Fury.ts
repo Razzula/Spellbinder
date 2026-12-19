@@ -6,13 +6,13 @@ const ability: AbilityNimble = {
     type: 'ability',
     name: 'Intensifying Fury',
     castingTime: {
-        type: 'Response',
+        type: 'Free Action',
     },  
-    school: 'Berserker',
+    school: 'Berserker 2',
     description: {
         // flavour: '*Once a #Berserker has begun to fight, he only grows stronger, fueled by battle-lust and an unending Rage.*',
         body:[
-            'If you are Raging at the beginning of your turn, roll 1 Fury Die for free.',
+            'If you are **Raging** at the beginning of your turn, roll 1 Fury Die for **free**.',
         ],
     },
     // meta: {

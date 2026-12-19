@@ -12,15 +12,16 @@ const ability: AbilityNimble = {
     castingTime: {
         type: 'Passive',
     },
-    school: 'Stormshifter #Circle of Sky & Storm',
+    school: 'Stormshifter #Circle of Sky & Storm 3',
     description: {
         // flavour: 'You take the shape of a beast, shedding your mortal form.',
         body: [
             'You may cast spells while Beastshifted.',
         ],
     },
-    // meta: {
-    // },
+    meta: {
+        effect: 'Spellcasting'
+    },
     higherLevel: '',
     source: 'Heroes p.65',
 };

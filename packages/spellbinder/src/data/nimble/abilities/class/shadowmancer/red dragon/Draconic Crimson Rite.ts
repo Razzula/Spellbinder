@@ -12,13 +12,14 @@ const ability: AbilityNimble = {
     description: {
         flavour: '*Your Patron grants you knowledge of Fire.*',
         body: [
-            'Your Shadow Blast and minions can deal fire or necrotic damage and inflict Smoldering whenever they would crit.',
+            'Your Shadow Blast and minions can deal Fire or Necrotic damage and inflict Smouldering whenever they would crit.',
             'Your shadow minions become flaming dragon wyrmling shadows.'
         ],
     },
-    // meta: {
-    // },
-    // higherLevel: '',
+    meta: {
+        damage: { amount: '', type: 'Fire or Necrotic', },
+        effect: 'Smouldering',
+    },
     source: 'Heroes p.47',
 };
 

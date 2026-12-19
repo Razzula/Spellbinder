@@ -157,6 +157,24 @@ function renderKeyword(
             />
         ) : null;
 
+    if (contrast !== null && contrast <= 1.1) {
+        // artifical background
+        return (
+            <span
+                className='keywordTag'
+                style={{
+                    backgroundColor: '#ffffff',
+                    color: colour,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                }}
+            >
+                {display}
+                {renderIcon(colour)}
+            </span>
+        );
+    }
+
     if (contrast === null || contrast >= 1.7) {
         return (
             <span style={{ color: colour, display: 'inline-flex', alignItems: 'center', }}>
@@ -211,7 +229,7 @@ export function parseMarkdown(
             if (part.startsWith('**') && part.endsWith('**')) {
                 return (
                     <strong key={i}>
-                        {parseKeywords(
+                        {parseMarkdown(
                             restoreAsterisks(part.slice(2, -2)),
                             backgroundColour,
                             parent,
@@ -223,7 +241,7 @@ export function parseMarkdown(
             if (part.startsWith('*') && part.endsWith('*')) {
                 return (
                     <em key={i}>
-                        {parseKeywords(
+                        {parseMarkdown(
                             restoreAsterisks(part.slice(1, -1)),
                             backgroundColour,
                             parent,
@@ -235,7 +253,7 @@ export function parseMarkdown(
             if (part.startsWith('__') && part.endsWith('__')) {
                 return (
                     <u key={i}>
-                        {parseKeywords(
+                        {parseMarkdown(
                             restoreAsterisks(part.slice(2, -2)),
                             backgroundColour,
                             parent,
@@ -247,7 +265,7 @@ export function parseMarkdown(
             if (part.startsWith('~~') && part.endsWith('~~')) {
                 return (
                     <s key={i}>
-                        {parseKeywords(
+                        {parseMarkdown(
                             restoreAsterisks(part.slice(2, -2)),
                             backgroundColour,
                             parent,
@@ -259,7 +277,7 @@ export function parseMarkdown(
             if (part.startsWith('(') && part.endsWith(')')) {
                 return (
                     <span key={i}>
-                        ({parseKeywords(
+                        ({parseMarkdown(
                             restoreAsterisks(part.slice(1, -1)),
                             backgroundColour,
                             parent,

@@ -13,7 +13,7 @@ const ability: AbilityNimble = {
         flavour: '',
         body:[
             'If an ally makes a roll, you can grant them advantage.',
-            'You must be able to reasonably explain to the GM how you could help in a given situation. The GM may call for a skill check or grant it automatically, depending on how good the idea is',
+            'You must be able to reasonably explain to the GM how you could help in a given situation. The GM may call for a skill check or grant it automatically, depending on how good the idea is.',
             'Only one Help reaction can be used for any roll.',
         ],
     },

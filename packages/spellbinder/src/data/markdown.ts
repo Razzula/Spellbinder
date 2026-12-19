@@ -46,12 +46,14 @@ export const keywordMap: Record<string, KeywordDefinition> = {
 
     // 'bloodied': { colour: 'red', icon: 'intrinsical/ability/constitution' },
 
-    'immunity': { colour: 'green', icon: 'intrinsical/damage/immunity' },
+    'immunity': { colour: 'green', icon: 'intrinsical/damage/immunity',
+         aliases: ['immune',],
+    },
     'resistance': { colour: 'green', icon: 'intrinsical/damage/resistance',
-        aliases: ['resistant'],
+        aliases: ['resistant',],
     },
     'vulnerability': { colour: 'red', icon: 'intrinsical/damage/vulnerability',
-        aliases: ['vulnerable'],
+        aliases: ['vulnerable', 'weakness',],
     },
 
     // area of effect
@@ -81,10 +83,7 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'd10': { colour: 'var(--keywordColour)', icon: 'intrinsical/dice/d10' },
     'd12': { colour: 'var(--keywordColour)', icon: 'intrinsical/dice/d12' },
     'd20': { colour: 'var(--keywordColour)', icon: 'intrinsical/dice/d20' },
-    'hit die': {
-        colour: 'var(--keywordColour)',
-        aliases: ['hit dice',],
-    },
+
     'advantage': { colour: 'green', icon: 'intrinsical/dice/advantage' },
     'disadvantage': { colour: 'red', icon: 'intrinsical/dice/disadvantage' },
     'emphasis': { colour: '#ff00ff', icon: 'razzula/dice/emphasis' },
@@ -169,7 +168,7 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'magic': {
         colour: 'var(--spell-colour)',
         aliases: [
-            'spell', 'spells', 'cast', 'spell tier', 'cantrip', 'manna', 'spellcasting focus',
+            'spell', 'spells', 'cast', 'spell tier', 'cantrip', 'cantrips', 'manna', 'Spellcasting', 'spellcasting focus',
         ],
     },
     'shield': { colour: 'var(--spell-colour)' },
@@ -180,6 +179,18 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'ability': { colour: 'var(--keywordColour)',
         aliases: ['abilities', 'ability check', 'ability checks'],
     },
+    'stat': { colour: 'var(--keywordColour)',
+        aliases: [
+            'stats',
+            'strength', 'dexterity', 'intelligence', 'will',
+        ],
+    },
+    'skill': { colour: 'var(--keywordColour)',
+        aliases: [
+            'skills', 'check', 'checks',
+            'arcana', 'examination', 'finesse', 'influence', 'insight', 'might', 'lore', 'naturecraft', 'perception', 'stealth',
+        ],
+    },
     'die': { colour: 'var(--keywordColour)',
         aliases: ['dice', 'damage die', 'damage dice',],
     },
@@ -189,18 +200,23 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'armour': { colour: 'var(--keywordColour)' },
     'speed': { colour: 'var(--keywordColour)' },
     'initiative': { colour: 'var(--keywordColour)' },
+    'save': { colour: 'var(--keywordColour)',
+        aliases: ['saving throw', 'saving throws', 'saves']
+    },
 
     // standard attacks
-    'assess': { colour: 'var(--keywordColour)' },
-    'cast': { colour: 'var(--keywordColour)' },
-    'defend': { colour: 'var(--keywordColour)',
+    'assess': { colour: 'var(--standard-colour)' },
+    'cast': { colour: 'var(--standard-colour)' },
+    'defend': { colour: 'var(--standard-colour)',
         aliases: ['defending'], },
-    'interpose': { colour: 'var(--keywordColour)',
+    'interpose': { colour: 'var(--standard-colour)',
         aliases: ['interposing'],
     },
-    'move': { colour: 'var(--keywordColour)',
+    'move': { colour: 'var(--standard-colour)',
         aliases: ['moved', 'push', 'movement'],
     },
+
+    'undead': { colour: 'black', icon: 'intrinsical/damage/necrotic' },
 
     // conditions
     'blinded': { colour: 'red', icon: 'intrinsical/condition/blinded',
@@ -210,6 +226,7 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'charmed': { colour: 'red', icon: 'intrinsical/condition/charmed' },
     'dazed': { colour: 'red', icon: 'intrinsical/condition/dazed' },
     'dying': { colour: 'red', icon: 'intrinsical/ability/constitution' },
+    'dead': { colour: 'red', },
     'frightened': { colour: 'red', icon: 'intrinsical/condition/frightened',
         aliases: ['fear',],
     },
@@ -233,9 +250,13 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     },
 
     // minor statues
-    'smoldering': { colour: 'red', icon: 'intrinsical/damage/fire' },
+    'smouldering': { colour: 'red', icon: 'intrinsical/damage/fire' },
     'charged': { colour: '#cb8747', icon: 'intrinsical/damage/lightning' },
     'distracted': { colour: 'magenta', icon: 'intrinsical/damage/psychic' },
+
+    'disease': { colour: 'darkgreen', icon: 'intrinsical/damage/poison',
+        aliases: ['diseased'],
+    },
 
     // Nimble classes
     'berserker': {
@@ -305,13 +326,27 @@ export const keywordMap: Record<string, KeywordDefinition> = {
     'field rest': { colour: '#17dada',
         aliases: ['field rests', 'field resting', 'field rested'],
     },
-    'temp hp': { colour: '#17dada', },
+    'temp hp': { colour: '#17dada', icon: 'intrinsical/ability/constitution',
+        aliases: ['healing',],
+    },
+    'hit die': {
+        colour: '#17dada',
+        aliases: ['hit dice',],
+    },
 
     // 
     'rushed attack': { colour: '#ff0000' },
 
+    // creatures
+    'celestial': { colour: 'gold',
+        aliases: ['celestials',],
+    },
+
     // FLAGS
     'american': { colour: '#ff0000',
         aliases: ['armor', 'mana', 'color'],
+    },
+    'yankee': { colour: '#ff00ff',
+        aliases: ['smoldering'],
     },
 };

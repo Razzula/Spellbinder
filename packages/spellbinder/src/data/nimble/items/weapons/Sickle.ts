@@ -20,10 +20,10 @@ const ability: AbilityNimble = {
         damage: {
             type: 'Slashing', amount: '1d4 +DEX',
         },
-        properties: ['Vicious'],
+        properties: ['Vicious^'],
         value: '10 gp',
     },
-    higherLevel: '',
+    higherLevel: 'Roll 1 additional die whenever you roll crit damage.',
     source: 'Core Rules p.35',
 };
 

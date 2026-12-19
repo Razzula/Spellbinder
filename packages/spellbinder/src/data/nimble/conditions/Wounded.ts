@@ -18,7 +18,7 @@ const ability: AbilityNimble = {
     },
     // meta: {
     // },
-    higherLevel: 'Typically 6 Wounds and a hero is dead.',
+    higherLevel: 'Typically 6 Wounds and a hero is dead...',
     source: 'Core Rules p.11',
 };
 

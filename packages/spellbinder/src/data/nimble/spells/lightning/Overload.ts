@@ -21,16 +21,17 @@ const ability: AbilityNimble = {
     description: {
         flavour: '',
         body:[
-            '2d8^ to creaturs within Reach.',
-            'Castable only if you are **Charged**^^, ending the condition.',
+            '2d8^ to creatures within Reach.',
+            'Castable *only* if you are **Charged**^^, ending the condition.',
         ],
     },
     meta: {
         target: 'AoE',
         reach: '2',
         damage: { type: 'Lightning', amount: '2d8^' },
+        effect: 'Charged (1 minute)',
     },
-    higherLevel: '+4 damage every 5 levels. ^^ Whenever you take Lightning damage you are *Charged* for 1 minute.',
+    higherLevel: '+4 damage every 5 levels. ^^ Whenever a creature takes Lightning damage, they are *Charged* for 1 minute.',
     source: 'Core Rules p.48',
 };
 

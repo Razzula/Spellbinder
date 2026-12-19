@@ -16,14 +16,14 @@ const ability: AbilityNimble = {
         ],
     },
     meta: {
-        range: 'Melee; 4 (Thrown)',
+        range: 'Melee; 4 (Thrown^^)',
         damage: {
             type: 'Piercing', amount: '1d4 +DEX',
         },
-        properties: ['Light', 'Thrown'],
+        properties: ['Light^', 'Thrown^^'],
         value: '3 gp',
     },
-    higherLevel: '',
+    higherLevel: 'Heroes may wield 2 Light weapons at the same time *(Core Rules, p.34)*. ^^ Treat a melee weapon as if it had Range --  once thrown, you no longer have it!',
     source: 'Core Rules p.35',
 };
 

@@ -18,11 +18,11 @@ const ability: AbilityNimble = {
         cooldown: '1/turn',
         range: '8',
         damage: {
-            type: '',
+            type: 'Necrotic',
             amount: '1^d12 + KEY',
         },
     },
-    higherLevel: '+1d12 damage every 5 levels',
+    higherLevel: '+1d12 damage every 5 levels.',
     source: 'Heroes p.44',
 };
 

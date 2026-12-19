@@ -33,10 +33,11 @@ const ability: AbilityNimble = {
         target: '1',
         range: '12',
         damage: { type: 'Lightning', amount: '3d8^' },
+        effect: 'Charged',
     },
     higherLevel: [
         '**Upcast.** +4 damage per additional manna.',
-        '^^ **Next Closest.** Indiscriminate. If multiple creatures are equally close, the GM can roll for it or select the most metallic.',
+        '^^ **Indiscriminate.** If multiple creatures are equally close, the GM can roll for it or select the most metallic.',
     ].join('\n'),
     source: 'Core Rules p.48',
 };

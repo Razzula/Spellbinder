@@ -12,7 +12,7 @@ const ability: AbilityNimble = {
 
     type: 'spell',
     name: 'Frost Shield',
-    level: 0,
+    level: 1,
     castingTime: {
         type: 'Reaction',
     },  
@@ -20,16 +20,16 @@ const ability: AbilityNimble = {
     description: {
         flavour: '',
         body:[
-            'When attacked, Gain 2×KEY temp HP and also Defend as a Free Reaction.',
+            'When attacked, Gain 2×KEY^ temp HP and also Defend as a Free Reaction.',
             'The ice melts and these temp HP are lost at the start of your next turn.',
         ],
     },
     meta: {
         target: 'Self',
-        effect: '2×KEY temp HP, Defend.'
+        effect: '2×KEY^ temp HP, Defend.'
     },
     higherLevel: [
-        '+3 damage every 5 levels.',
+        '+2×KEY temp HP.',
     ].join('\n'),
     source: 'Core Rules p.47',
 };

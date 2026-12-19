@@ -10,10 +10,10 @@ const ability: AbilityNimble = {
     },  
     school: 'Mage Invoker of Control 3',
     description: {
-        flavour: '*#Magic is dangerous; you can stitch its fraying edges together to your own benefit… for a time.*',
+        flavour: '*#Magic is dangerous; who knows what #will happen?*',
         body:[
             'Whenever you cast a spell, you can choose to spend 1 less manna.',
-            'Whenever you do this and whenever you crit, **Invoke Chaos**, rolling a d20 on the *Chaos Table*^.',
+            'Whenever you do this or whenever you crit, **Invoke Chaos**, rolling a d20 on the *Chaos Table*^.',
         ],
     },
     // meta: {
