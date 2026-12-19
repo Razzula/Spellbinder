@@ -20,7 +20,6 @@
     height: 350px;
     min-width: 250px;
     min-height: 350px;
-    padding: 8px;
 
     background: var(--backgroundColour);
     color: #222222;
@@ -29,6 +28,19 @@
     box-shadow: none;
 
     font-family: 'Inter', sans-serif;
+    
+    padding: 0;
+}
+
+.nimble .nimbleCardContent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px;
 }
 
 /* HEADER */
@@ -376,4 +388,111 @@
     font-weight: 400;
     line-height: inherit;
     color: #888888;
+}
+
+/* ============================================================
+   PAIRED (HALF-HEIGHT) CARDS
+   Keep at the END of the file. Everything is tightened so the
+   description gets as much room as possible.
+   ============================================================ */
+
+.coreblock.pair { gap: 0; }
+
+.coreblock.pair .pairHalf {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 50%;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.coreblock.pair .pairHalf:first-child {
+    border-bottom: 1px dashed #e5e5e5;
+}
+
+.coreblock.pair .pairHalfInverted .nimbleCardContent {
+    transform: rotate(180deg);
+}
+
+/* Top line */
+.coreblock.pair .nimbleTopline {
+    min-height: 0;
+}
+
+.coreblock.pair .nimbleAction { font-size: 8px; line-height: 1.1; }
+.coreblock.pair .nimbleLevel  { font-size: 7px; line-height: 1.1; }
+.coreblock.pair .nimbleMinor  { font-size: 7px; }
+
+/* Title */
+
+.coreblock.pair .header.nimbleTitle,
+.coreblock.pair .nimbleTitle .name {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.coreblock.pair .nimbleSubname {
+    font-size: 9px;
+    line-height: 1.1;
+}
+
+/* Source tag */
+.coreblock.pair .sourceLabel { margin-top: 1px; }
+
+/* Dividers */
+.coreblock.pair .fancyHR {
+    height: 4px;
+    margin: 0;
+    margin-bottom: 2px;
+}
+
+/* Description */
+.coreblock.pair .nimbleDescriptionBody {
+    padding: 0 1px;
+    font-size: 8px;
+    line-height: 1.25;
+}
+
+.coreblock.pair .descriptionLine { padding-top: 2px; }
+
+.coreblock.pair .nimbleFlavour {
+    padding-top: 1px;
+    padding-bottom: 1px;
+    font-size: 7px;
+    line-height: 1.2;
+}
+
+/* Details */
+.coreblock.pair .metablock {
+    padding: 1px;
+    margin-bottom: 0;
+    font-size: 7px;
+    line-height: 1.2;
+}
+
+.coreblock.pair .metablock > div { margin: 0; }
+
+.coreblock.pair .nimbleStats {
+    padding: 1px;
+    margin: 0;
+    gap: 10px;
+    font-size: 7px;
+}
+
+.coreblock.pair .nimbleStatIcon {
+    width: 11px;
+    height: 11px;
+    left: -5px;
+}
+
+/* Upcast footer: negative margins must match the content padding above */
+.coreblock.pair .nimbleUpcast {
+    margin: 0 -6px 0;
+    padding: 3px 6px 3px;
+}
+
+.coreblock.pair .nimbleUpcastText {
+    font-size: 7.5px;
+    line-height: 1.2;
 }

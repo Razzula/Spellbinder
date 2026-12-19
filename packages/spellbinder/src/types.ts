@@ -1,3 +1,5 @@
+export type PhysicalCard = Ability | [Ability, Ability];
+
 export type Ability =
     | Ability5e
     | AbilityNimble;
@@ -5,6 +7,7 @@ export type Ability =
 export type CardSystem = 'dnd5e' | 'nimble';
 type AbilityCore = {
     system: CardSystem,
+    halvable?: boolean,
 }
 
 export type Ability5e = AbilityCore & {
@@ -77,6 +80,7 @@ export type AbilityNimble = AbilityCore & {
         
         value?: string;
         properties?: string[];
+        attunement?: string;
 
         // MONSTER STAT BLOCKS
         hp?: string;

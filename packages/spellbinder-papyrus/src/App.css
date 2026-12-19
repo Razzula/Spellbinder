@@ -283,7 +283,7 @@ body {
     margin: 0 !important;
 
     /* Preserve original Nimble internal padding. */
-    padding: 8px;
+    /* padding: 8px; */
 
     box-sizing: border-box;
 

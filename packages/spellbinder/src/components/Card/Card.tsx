@@ -8,6 +8,12 @@ export type CardProps = {
     style?: CardStyle;
 };
 
+export type PhysicalCardProps = {
+    system: CardSystem;
+    abilities: Ability[];
+    style?: CardStyle;
+};
+
 export type CardStyle = {
     keywordColour?: string;
     backgroundColour?: string;
@@ -15,33 +21,36 @@ export type CardStyle = {
     borderColour?: string;
 };
 
-export function CardFactory(ability: Ability, styles?: any): JSX.Element {
-    const system = ability.system ?? 'dnd5e';
+export function CardFactory(abilities: Ability[], style?: CardStyle): JSX.Element {
+    const system = abilities[0].system ?? 'dnd5e';
 
     return (
-        <Card   
+        <Card
             system={system}
-            ability={ability}
-
-            {...styles}
+            abilities={abilities}
+            style={style}
         />
     );
 }
 
-export function Card({ system, ability, style }: CardProps) {
-    switch (system) {
-        case 'dnd5e':
-            return <Card5e
-                system={system} style={style}
-                ability={ability as Ability5e}
-            />;
-
-        case 'nimble':
-            return <CardNimble
-                system={system} style={style}
-                ability={ability as AbilityNimble}
-            />;
+export function Card({ system, abilities, style }: PhysicalCardProps) {
+    if (system === 'nimble') {
+        return (
+            <CardNimble
+                system='nimble'
+                style={style}
+                abilities={abilities as AbilityNimble[]}
+            />
+        );
     }
+
+    return (
+        <Card5e
+            system='dnd5e'
+            style={style}
+            ability={abilities[0] as Ability5e}
+        />
+    );
 }
 
 export default Card;

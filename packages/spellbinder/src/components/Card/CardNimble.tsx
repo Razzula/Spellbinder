@@ -1,7 +1,6 @@
-
 import React, { useState } from 'react';
 
-import { CardProps } from './Card';
+import { PhysicalCardProps } from './Card';
 import { parseMarkdown } from '../../utils';
 import ScaledName from '../ScaledName';
 import FancyHR from '../FancyHR';
@@ -13,14 +12,43 @@ import './CardNimble.css';
 import { AbilityNimble } from '../../types';
 
 export function CardNimble({
-    ability,
+    abilities,
     style = {
         keywordColour: '#9b2818',
         backgroundColour: '#ffffff',
         blendColour: '#777777',
         borderColour: '#222222',
     },
-}: CardProps) {
+}: PhysicalCardProps) {
+    const paired = abilities.length === 2;
+
+    return (
+        <div
+            className={`coreblock nimble${paired ? ' pair' : ''}`}
+            style={{
+                '--backgroundColour': style.backgroundColour,
+                '--keywordColour': style.keywordColour,
+                '--blendColour': style.blendColour,
+                '--borderColour': style.borderColour,
+            } as React.CSSProperties}
+        >
+            {paired ? (
+                <>
+                    <div className='pairHalf'>
+                        <NimbleCardContent ability={abilities[0] as AbilityNimble} />
+                    </div>
+                    <div className='pairHalf pairHalfInverted'>
+                        <NimbleCardContent ability={abilities[1] as AbilityNimble} />
+                    </div>
+                </>
+            ) : (
+                <NimbleCardContent ability={abilities[0] as AbilityNimble} />
+            )}
+        </div>
+    );
+}
+
+function NimbleCardContent({ ability }: { ability: AbilityNimble }) {
     const [parentElement, setParentElement] = useState<HTMLDivElement | null>(null);
 
     const {
@@ -33,7 +61,7 @@ export function CardNimble({
         meta,
         higherLevel,
         source,
-    } = ability as AbilityNimble;
+    } = ability;
 
     const fillerWords = ['of', 'the', 'and', 'in', 'on', 'at', 'to', '&', 'a', 'a*'];
 
@@ -71,14 +99,8 @@ export function CardNimble({
     return (
         <div
             ref={setParentElement}
-            className='coreblock nimble'
-            style={{
-                '--backgroundColour': style?.backgroundColour,
-                '--keywordColour': style?.keywordColour,
-                '--accentColour': `var(--${type}-colour)`,
-                '--blendColour': style?.blendColour,
-                '--borderColour': style?.borderColour,
-            } as React.CSSProperties}
+            className='nimbleCardContent'
+            style={{ '--accentColour': `var(--${type}-colour)` } as React.CSSProperties}
         >
             {/* TOP LINE */}
             <div className='nimbleTopline'>
@@ -180,9 +202,7 @@ export function CardNimble({
 
             <FancyHR />
 
-            {/* one scaling container */}
             <ScaledContent className='nimbleContent'>
-                {/* DESCRIPTION */}
                 <ScaledBody className='nimbleDescriptionBody'>
                     <div className='description'>
                         {description.flavour && (
@@ -199,48 +219,19 @@ export function CardNimble({
                     </div>
                 </ScaledBody>
 
-                {/* DETAILS */}
                 {meta && (
                     <div className='nimbleDetails'>
                         <FancyHR />
 
                         <div className='metablock'>
-                            {meta.cooldown && (
-                                <div>
-                                    <strong>Cooldown:</strong> {parse(meta.cooldown)}
-                                </div>
-                            )}
+                            {meta.cooldown && <div><strong>Cooldown:</strong> {parse(meta.cooldown)}</div>}
+                            {meta.target && <div><strong>Target:</strong> {parse(meta.target)}</div>}
+                            {meta.range && <div><strong>Range:</strong> {parse(meta.range)}</div>}
+                            {meta.reach && <div><strong>Reach:</strong> {parse(meta.reach)}</div>}
+                            {meta.concentration && <div><strong>Concentration:</strong> {parse(meta.concentration)}</div>}
+                            {meta.bloodied && <div><strong>BLOODIED.</strong> {parse(meta.bloodied)}</div>}
+                            {meta.laststand && <div><strong>LAST STAND.</strong> {parse(meta.laststand)}</div>}
 
-                            {meta.target && (
-                                <div>
-                                    <strong>Target:</strong> {parse(meta.target)}
-                                </div>
-                            )}
-
-                            {meta.range && (
-                                <div>
-                                    <strong>Range:</strong> {parse(meta.range)}
-                                </div>
-                            )}
-
-                            {meta.reach && (
-                                <div>
-                                    <strong>Reach:</strong> {parse(meta.reach)}
-                                </div>
-                            )}
-
-                            {meta.concentration && (
-                                <div>
-                                    <strong>Concentration:</strong> {parse(meta.concentration)}
-                                </div>
-                            )}
-
-                            {meta.bloodied && (
-                                <div><strong>BLOODIED.</strong> {parse(meta.bloodied)}</div>
-                            )}
-                            {meta.laststand && (
-                                <div><strong>LAST STAND.</strong> {parse(meta.laststand)}</div>
-                            )}
                             {(meta.hp || meta.armour || meta.speed || meta.save) && (
                                 <div className='nimbleStats'>
                                     {([
@@ -252,9 +243,7 @@ export function CardNimble({
                                         meta[key] && (
                                             <div key={key} className='nimbleStat'>
                                                 <Icon name={icon} className='nimbleStatIcon' />
-                                                <span className='nimbleStatValue'>
-                                                    {parse(meta[key]!)}
-                                                </span>
+                                                <span className='nimbleStatValue'>{parse(meta[key]!)}</span>
                                             </div>
                                         )
                                     ))}
@@ -264,30 +253,15 @@ export function CardNimble({
                             {meta.damage && (
                                 <div>
                                     <strong>Damage:</strong> {parse(meta.damage.amount)}
-                                    {meta.damage.type && (
-                                        <span> ({parse(meta.damage.type)})</span>
-                                    )}
+                                    {meta.damage.type && <span> ({parse(meta.damage.type)})</span>}
                                 </div>
                             )}
 
-                            {meta.effect && (
-                                <div>
-                                    <strong>Effect:</strong> {parse(meta.effect)}
-                                </div>
-                            )}
+                            {meta.effect && <div><strong>Effect:</strong> {parse(meta.effect)}</div>}
+                            {meta.duration && <div><strong>Duration:</strong> {parse(meta.duration)}</div>}
+                            {meta.resource && <div><strong>Cost:</strong> {parse(meta.resource)}</div>}
 
-                            {meta.duration && (
-                                <div>
-                                    <strong>Duration:</strong> {parse(meta.duration)}
-                                </div>
-                            )}
-
-                            {meta.resource && (
-                                <div>
-                                    <strong>Cost:</strong> {parse(meta.resource)}
-                                </div>
-                            )}
-
+                            {meta.attunement && <div><strong>Attunement:</strong> {parse(meta.attunement)}</div>}
                             {meta.properties && (
                                 <div>
                                     <strong>Properties:</strong> {meta.properties.map((prop, i) => (
@@ -298,21 +272,14 @@ export function CardNimble({
                                     ))}
                                 </div>
                             )}
-                            {meta.value && (
-                                <div>
-                                    <strong>Value:</strong> {parse(meta.value)}
-                                </div>
-                            )}
+
+                            {meta.value && <div><strong>Value:</strong> {parse(meta.value)}</div>}
                         </div>
                     </div>
                 )}
 
-                {/* UPCASTING */}
                 {higherLevel && (
                     <ScaledBody className='nimbleUpcast' shrinksFirst>
-                        {/* <span className='nimbleUpcastLabel'>
-                            {type === 'spell' ? 'UPCAST' : 'HIGH LEVELS'}
-                        </span> */}
                         <div className='nimbleUpcastText'>
                             * {parse(higherLevel, accentColour)}
                         </div>

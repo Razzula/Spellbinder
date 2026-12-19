@@ -5,6 +5,7 @@ import { AbilityNimble } from "../../../../types";
 
 const ability: AbilityNimble = {
     system: 'nimble',
+    halvable: true,
 
     type: 'item',
     name: 'Strange Plant',

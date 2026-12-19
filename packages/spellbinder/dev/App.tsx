@@ -48,7 +48,7 @@ function AbilityCard({ ability }: { ability: Ability }) {
                     `,
                 }}
             >
-                {CardFactory(ability)}
+                {CardFactory([ability])}
             </div>
         </div>
     );

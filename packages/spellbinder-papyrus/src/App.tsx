@@ -1,6 +1,7 @@
 // import { CardFactory, abilities } from 'spellbinder';
+import React from 'react';
 import { CardFactory, abilities } from '../../spellbinder/src/index';
-import { AbilityNimble } from '../../spellbinder/src/types';
+import { AbilityNimble, PhysicalCard } from '../../spellbinder/src/types';
 
 import './App.css';
 import './calibration.css';
@@ -229,7 +230,7 @@ function App() {
                 // // Equipment
                 // # "Adventurer’s Garb",
                 // # "Sickle",
-                // "Trowel",
+                // # "Trowel",
 
                 // # "Shadow Blast",
                 // # "Summon Shadows",
@@ -258,9 +259,9 @@ function App() {
 
                 // // Equipment
                 // # "Adventurer’s Garb",
-                // "Instrument",
+                // # "Instrument",
                 // # "Dagger",
-                // "Mirror",
+                // # "Mirror",
 
                 // // wind + radiant cantrips
                 // # "Rebuke",
@@ -317,7 +318,7 @@ function App() {
                 // # "“Soil” Shovel",
                 // # "Rusty Mail",
                 // # "Wooden Buckler",
-                // "Manacles",
+                // # "Manacles",
 
                 // # "Radiant Judgment",
                 // # "Lay on Hands",
@@ -345,7 +346,7 @@ function App() {
                 // // Equipment
                 // # "Cheap Hides",
                 // # "Staff",
-                // "Strange Plant",
+                // # "Strange Plant",
 
                 // # "Beastshift",
 
@@ -357,7 +358,7 @@ function App() {
 
                 // // LEVEL 2
                 // # "Fearsome Beast",
-                
+
                 // // lightning + wind 1s
                 // # "Arc Lightning",
                 // # "Blustery Gale",
@@ -375,7 +376,7 @@ function App() {
                 // // Equipment
                 // # "Adventurer’s Garb",
                 // # "Staff",
-                // "Soap",
+                // # "Soap",
 
                 // // fire + ice + lightning cantrips
                 // # "Flame Dart",
@@ -434,6 +435,14 @@ function App() {
                 // # "Taunted",
                 // # "Wounded",
 
+                // ITEMS
+                // # "Forgotten Melody",
+                // # "Dead Ringer",
+                // # "Hearth-Crown",
+                // # "Last Light",
+                // # "Seeker's Folly",
+                // # "The First Rain",
+
                 // MONSTERS
                 // # "Skeleton",
                 // # "Zombie",
@@ -462,41 +471,68 @@ function App() {
                 // Humans
                 // # "Bandit Minion",
                 // # "Bandit",
-                "Bandit Bruiser",
-                "Bandit Captain",
-                "Bandit Mage",
+                // # "Bandit Bruiser",
+                // # "Bandit Captain",
+                // # "Bandit Mage",
             ],
         },
     };
 
     const cards = Object.values(characters)
-        .flatMap(character => character.cards);
+        .flatMap(character => character.cards)
+        .map(cardName => abilities[cardName] as AbilityNimble);
+
+    const physicalCards: PhysicalCard[] = [];
+    const halves: AbilityNimble[] = [];
+
+    for (const card of cards) {
+        if (card.halvable) {
+            halves.push(card);
+
+            if (halves.length === 2) {
+                physicalCards.push([halves[0], halves[1]]);
+                halves.length = 0;
+            }
+        }
+        else {
+            physicalCards.push(card);
+        }
+    }
+
+    // An unmatched half becomes a normal full-size card.
+    if (halves.length === 1) {
+        physicalCards.push(halves[0]);
+    }
+
+    const pages = Array.from(
+        { length: Math.ceil(physicalCards.length / 9) },
+        (_, pageIndex) => ({
+            pageIndex,
+            cards: physicalCards.slice(pageIndex * 9, (pageIndex + 1) * 9),
+        })
+    );
+    console.log(pages);
 
     // const decks = Array.from({ length: 1 }, (_, i) => [
     //     `Dummy ${i + 1}`,
     //     { cards: Array(10).fill('Dummy') },
     // ] as const);
 
-    const pages = Array.from(
-        { length: Math.ceil(cards.length / 9) },
-        (_, pageIndex) => ({
-            pageIndex,
-            cards: cards.slice(pageIndex * 9, (pageIndex + 1) * 9),
-        })
-    );
-
     return (
         <div className="main">
             {pages.map(({ pageIndex, cards }) => (
                 <div className="print-page" key={pageIndex}>
                     <div className="deck">
-                        {cards.map(cardName =>
-                            CardFactory(abilities[cardName], {
-                                backgroundColour: '#ffffff',
-                                keywordColour: '#9b2818',
-                                blendColour: '#c4c4c4',
-                                borderColour: '#f6f6f6',
-                            })
+                        {cards.map(card =>
+                            CardFactory(
+                                Array.isArray(card) ? card : [card],
+                                {
+                                    backgroundColour: '#ffffff',
+                                    keywordColour: '#9b2818',
+                                    blendColour: '#c4c4c4',
+                                    borderColour: '#f6f6f6',
+                                }
+                            )
                         )}
                     </div>
                 </div>
